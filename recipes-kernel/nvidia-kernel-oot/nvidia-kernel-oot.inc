@@ -77,6 +77,9 @@ do_install() {
     find ${B} -name Module.symvers -type f | xargs sed -e's:${B}/::g' >${D}${includedir}/${BPN}/Module.symvers
 
     cp -R ${S}/nvidia-oot/include/* ${D}/${includedir}/${BPN}
+    install -d ${D}${includedir}/${BPN}/nvidia/conftest
+    install -m 0644 ${B}/out/nvidia-conftest/nvidia/conftest.h ${D}${includedir}/${BPN}/nvidia
+    install -m 0644 ${B}/out/nvidia-conftest/nvidia/conftest/*.h ${D}${includedir}/${BPN}/nvidia/conftest
 
     # include device-tree source for building external dtb
     install -d ${D}/usr/src/device-tree
