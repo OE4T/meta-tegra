@@ -1,5 +1,5 @@
 DESCRIPTION = "NVIDIA TensorRT Core (GPU Inference Engine) for deep learning"
-LICENSE = "Apache-2.0"
+LICENSE ?= "Apache-2.0"
 
 inherit l4t_deb_pkgfeed features_check
 
