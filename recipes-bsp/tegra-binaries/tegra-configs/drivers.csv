@@ -77,7 +77,7 @@ lib, /usr/lib/aarch64-linux-gnu/nvidia/libnveglstreamproducer.so
 lib, /usr/lib/libnvdla_compiler.so
 lib, /etc/vulkansc/icd.d/nvidia_icd_vksc.json
 lib, /usr/lib/aarch64-linux-gnu/nvidia/ld.so.conf
-lib, /usr/lib/aarch64-linux-gnu/nvidia/libGLX_nvidia.so.0
+lib, /usr/lib/libGLX_nvidia.so.0
 lib, /usr/lib/aarch64-linux-gnu/nvidia/libVkLayer_json_gen.so
 lib, /usr/lib/aarch64-linux-gnu/nvidia/libVkSCLayer_khronos_validation.so
 lib, /usr/lib/libcuda.so.1.1
