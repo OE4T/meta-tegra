@@ -1,0 +1,47 @@
+From 8a9a4f51cd146a76d666bd4d715608489b186049 Mon Sep 17 00:00:00 2001
+From: Sameer Thatte <sameer.thatte@1x.tech>
+Date: Mon, 30 Nov 2026 17:17:01 -0800
+Subject: [PATCH] EmbeddedPkg/AndroidBootImgLib: Pass AppendArgs the buffer
+ size in bytes
+
+AndroidBootImgUpdateArgs allocates the kernel command line as
+NewKernelArgSize CHAR16 elements, but passes NewKernelArgSize itself to
+the platform's ANDROID_BOOTIMG_PROTOCOL.AppendArgs as the buffer size.
+AppendArgs takes the size in bytes: before commit c0207583e022 this call
+passed ANDROID_BOOTIMG_KERNEL_ARGS_SIZE for a buffer of that many bytes,
+and implementations compare it with StrSize () and pass Size / sizeof
+(CHAR16) to StrCpyS ().
+
+The platform therefore sees half the buffer. With the default
+PcdAndroidKernelCommandLineOverflow of 512, a command line that the
+image header and the platform's additions bring past 511 characters is
+rejected ("New command line too long", EFI_DEVICE_ERROR from NVIDIA's
+TegraPlatformBootManagerDxe), although the 1024-character buffer holds
+it. On Jetson Thor this stops USB recovery (RCM) boot of a 450-character
+command line once the firmware appends its own arguments.
+
+Pass the size of the buffer in bytes.
+
+Fixes: c0207583e022 ("EmbeddedPkg: Fix Android Boot Command Line Length Bug")
+Upstream-Status: Submitted [https://github.com/tianocore/edk2/pull/13618]
+Signed-off-by: Sameer Thatte <sameer.thatte@1x.tech>
+---
+ EmbeddedPkg/Library/AndroidBootImgLib/AndroidBootImgLib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/EmbeddedPkg/Library/AndroidBootImgLib/AndroidBootImgLib.c b/EmbeddedPkg/Library/AndroidBootImgLib/AndroidBootImgLib.c
+index d16929f..f957c1a 100644
+--- a/EmbeddedPkg/Library/AndroidBootImgLib/AndroidBootImgLib.c
++++ b/EmbeddedPkg/Library/AndroidBootImgLib/AndroidBootImgLib.c
+@@ -351,7 +351,7 @@ AndroidBootImgUpdateArgs (
+   if (mAndroidBootImg->AppendArgs) {
+     Status = mAndroidBootImg->AppendArgs (
+                                 *KernelArgs,
+-                                NewKernelArgSize
++                                sizeof (CHAR16) * NewKernelArgSize
+                                 );
+   }
+ 
+-- 
+2.43.0
+
