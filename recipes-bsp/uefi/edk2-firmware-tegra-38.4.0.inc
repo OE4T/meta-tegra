@@ -46,6 +46,7 @@ SRC_URI += "\
     file://0012-MdeModulePkg-DisplayEngineDxe-fix-gcc-16-warning.patch \
     file://0013-MdeModulePkg-VarCheckHiiLib-fix-gcc-16-warning.patch \
     file://0014-MdeModulePkg-CapsuleOnDiskLoadPei-fix-gcc-16-warning.patch \
+    file://0015-EmbeddedPkg-AndroidBootImgLib-Pass-AppendArgs-the-buf.patch \
 "
 
 S = "${UNPACKDIR}/edk2-tegra/edk2"
