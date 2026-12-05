@@ -45,6 +45,7 @@ SRC_URI += "\
     file://0010-NetworkPkg-Add-PXE-ICMP-fragment-copy-tests.patch \
     file://0011-NetworkPkg-UefiPxeBcDxe-Fix-ICMP-buffer-overflow-in-.patch \
     file://0012-NetworkPkg-UefiPxeBcDxe-Clear-ICMP-error-buffer-befo.patch \
+    file://0013-EmbeddedPkg-AndroidBootImgLib-Pass-AppendArgs-the-buf.patch \
 "
 
 TEGRA_UEFI_VERBOSE_LOGGING ??= "0"
