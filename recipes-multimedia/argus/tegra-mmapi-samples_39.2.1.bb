@@ -18,7 +18,7 @@ DEPENDS = "libdrm tegra-mmapi tegra-libraries-camera virtual/egl virtual/libgles
 inherit pkgconfig cuda python3native features_check
 
 PACKAGECONFIG ??= ""
-PACKAGECONFIG[objdetect] = "HAVE_OPENCV=1 HAVE_TENSORRT=1,,tensorrt-core tensorrt-plugins opencv"
+PACKAGECONFIG[objdetect] = "HAVE_OPENCV=1 HAVE_TENSORRT=1,,tensorrt-core tensorrt-plugins opencv4"
 
 REQUIRED_DISTRO_FEATURES = "x11 opengl vulkan"
 
