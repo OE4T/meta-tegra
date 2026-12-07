@@ -1,6 +1,6 @@
 SUMMARY = "NVIDIA Vulkan SC driver discovery manifest"
 HOMEPAGE = "https://developer.nvidia.com/embedded/jetpack"
-LICENSE = "LicenseRef-Proprietary"
+LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://usr/share/doc/nvidia-l4t-vulkan-sc-sdk/copyright;md5=fea1f6ae9b5b80f1b769ae7c6cd85882"
 
 COMPATIBLE_MACHINE = "(tegra)"

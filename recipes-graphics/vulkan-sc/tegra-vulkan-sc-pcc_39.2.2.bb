@@ -1,6 +1,6 @@
 SUMMARY = "NVIDIA Vulkan SC offline pipeline compiler"
 HOMEPAGE = "https://developer.nvidia.com/embedded/jetpack"
-LICENSE = "LicenseRef-Proprietary"
+LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://usr/share/doc/nvidia-l4t-vulkan-sc-dev/copyright;md5=7b227641d976dcc6d473fb345610ac57"
 
 COMPATIBLE_MACHINE = "(tegra)"
