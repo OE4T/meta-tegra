@@ -16,7 +16,7 @@ Boards supported:
 This layer depends on:
 URI: https://git.openembedded.org/openembedded-core
 branch: master
-LAYERSERIES_COMPAT: blacksail
+LAYERSERIES_COMPAT: garburn
 
 See [this page](docs/release-notes/JetPack-7.2.1-L4T-R39.2.1-Notes.md) for information
 about changes in this release.
