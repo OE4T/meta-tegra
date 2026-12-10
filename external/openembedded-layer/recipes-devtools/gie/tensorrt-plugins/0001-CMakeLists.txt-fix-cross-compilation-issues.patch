@@ -1,135 +1,78 @@
 From 44190caa09d27b1b9d221dee0006810013dea980 Mon Sep 17 00:00:00 2001
-From: Ilies CHERGUI <ilies.chergui@gmail.com>
+From: Ilies CHERGUI <ichergui@nvidia.com>
 Date: Mon, 14 Oct 2024 04:13:16 -0700
 Subject: [PATCH] CMakeLists.txt: fix cross compilation issues
 
- * Use the protobuf from the target sysroot instead of building and
-   installing an internal copy (new BUILD_PROTOBUF option, off by
-   default).
- * Pull in GNUInstallDirs, otherwise the install directories are empty.
- * Link against the shared CUDA runtime from the target sysroot
-   (CUDA_TOOLKIT_TARGET_DIR) rather than the static one from the native
-   toolkit.
- * Drop SOURCE_LENGTH, which bakes the build path into the objects.
+Use the protobuf from the target sysroot instead of fetching and
+building a private copy of protobuf and abseil, and a prebuilt x86
+protoc, at build time (new BUILD_PROTOBUF option, off by default).
+The -Dgoogle/-Dabsl namespace renames only apply to the private copy,
+so keep them under the same option.
+
+Do not strip the plugin libraries at link time; leave that to the
+packaging step, so the debug information can be split out.
 
 Upstream-Status: Pending
-Signed-off-by: Ilies CHERGUI <ilies.chergui@gmail.com>
+Signed-off-by: Ilies CHERGUI <ichergui@nvidia.com>
 Signed-off-by: Matt Madison <matt@madison.systems>
 Signed-off-by: Kurt Kiefer <kekiefer@gmail.com>
 ---
- CMakeLists.txt              | 24 +++++++++++++-----------
- parsers/CMakeLists.txt      |  7 +++++--
- parsers/onnx/CMakeLists.txt |  4 ----
- 3 files changed, 18 insertions(+), 17 deletions(-)
+ CMakeLists.txt         | 1 +
+ parsers/CMakeLists.txt | 4 ++++
+ plugin/CMakeLists.txt  | 2 --
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-Index: git/CMakeLists.txt
-===================================================================
---- git.orig/CMakeLists.txt
-+++ git/CMakeLists.txt
-@@ -124,6 +124,7 @@
- option(BUILD_SAMPLES "Build TensorRT samples" ON)
- option(BUILD_SAFE_SAMPLES "Build TensorRT safety samples" OFF)
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2436143..3f37921 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -53,6 +53,7 @@ option(BUILD_PYTHON "Build TensorRT python bindings" OFF)
  option(TRT_SAFETY_INFERENCE_ONLY "Build only the safety inference components (no safety builders)" OFF)
-+option(BUILD_PROTOBUF "Build internal copy of protobuf" OFF)
+ option(TRT_BUILD_TESTING "Build gtests for TensorRT components" OFF)
+ option(TRT_BUILD_ALLOW_CCACHE "Allow ccache to be used for builds" ON)
++option(BUILD_PROTOBUF "Fetch and build a private copy of protobuf for the parsers" OFF)
  
- ############################################################################################
- # Early dependency discovery
-@@ -261,6 +262,9 @@
-     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DBUILD_SYSTEM=cmake_oss")
- endif()
+ if(TRT_SAFETY_INFERENCE_ONLY AND NOT BUILD_SAFE_SAMPLES)
+     message(STATUS "TRT_SAFETY_INFERENCE_ONLY is ON, enabling BUILD_SAFE_SAMPLES")
+diff --git a/parsers/CMakeLists.txt b/parsers/CMakeLists.txt
+index 3e00da9..09bfb3f 100644
+--- a/parsers/CMakeLists.txt
++++ b/parsers/CMakeLists.txt
+@@ -15,6 +15,7 @@
+ # limitations under the License.
+ #
  
-+# otherwise the installation directories are empty by default
-+include(GNUInstallDirs)
-+
- ############################################################################################
- # Cross-compilation settings
- 
-@@ -287,7 +291,7 @@
- set_ifndef(PROTOBUF_VERSION ${DEFAULT_PROTOBUF_VERSION})
- message(STATUS "Protobuf version set to ${PROTOBUF_VERSION}")
- 
--if (BUILD_PLUGINS OR BUILD_PARSERS)
-+if (BUILD_PROTOBUF)
-     include(third_party/protobuf.cmake)
- endif()
- if(NOT CUB_ROOT_DIR)
-@@ -296,8 +300,10 @@
-   endif()
- endif()
- 
--if(BUILD_PARSERS)
 +if(BUILD_PROTOBUF)
-     configure_protobuf(${PROTOBUF_VERSION})
+ if(NOT MSVC)
+     # Since we repackage protobuf (and abseil) into libnvonnxparser_static.a, we need to re-namespace them.
+     # This works by doing a global string replacement on the namespaces.
+@@ -28,6 +29,9 @@ if(BUILD_PARSERS AND NOT TARGET protobuf::libprotobuf-lite)
+     include(${TensorRT_SOURCE_DIR}/third_party/protobuf.cmake)
+     set(ONNX_USE_LITE_PROTO ON CACHE INTERNAL "Forces the onnx parser to use libprotobuf-lite")
+ endif()
 +else()
 +    find_package(Protobuf REQUIRED)
- endif()
- 
- # Define library names
-@@ -323,14 +329,10 @@
- if (DEFINED USE_CUGFX)
-     find_library(CUDART_LIB cugfx_dll HINTS ${CUDA_TOOLKIT_ROOT_DIR} PATH_SUFFIXES lib lib/x64 lib64)
- else()
--    # DriveOS platforms use cudart.so instead of cudart_static. This isn't the most sophisticated check, but it's correct.
--    if(CUDA_VERSION VERSION_GREATER_EQUAL 12.0)
--        set(CUDART_LIB_NAME cudart_static)
--        set(CMAKE_CUDA_RUNTIME_LIBRARY "static")
--    else()
--        set(CUDART_LIB_NAME cudart)
--        set(CMAKE_CUDA_RUNTIME_LIBRARY "shared")
--    endif()
-+    # Cross-compiled builds link against the shared CUDA runtime from the target
-+    # sysroot rather than the static one.
-+    set(CUDART_LIB_NAME cudart)
-+    set(CMAKE_CUDA_RUNTIME_LIBRARY "shared")
- 
-     # SafeCUDA (QNX-Safe) does not ship libcudadevrt. When CMAKE_CUDA_RUNTIME_LIBRARY
-     # is "shared" or "static", CMake automatically links -lcudadevrt for targets with
-@@ -341,7 +343,7 @@
-         set(CMAKE_CUDA_RUNTIME_LIBRARY "None")
-     endif()
- 
--    find_library(CUDART_LIB ${CUDART_LIB_NAME} HINTS ${CUDA_TOOLKIT_ROOT_DIR} PATH_SUFFIXES lib lib/x64 lib64)
-+    find_library(CUDART_LIB ${CUDART_LIB_NAME} HINTS ${CUDA_TOOLKIT_TARGET_DIR} ${CUDA_TOOLKIT_ROOT_DIR} PATH_SUFFIXES lib lib/x64 lib64)
- endif()
- 
- if (NOT MSVC)
-Index: git/parsers/CMakeLists.txt
-===================================================================
---- git.orig/parsers/CMakeLists.txt
-+++ git/parsers/CMakeLists.txt
-@@ -18,8 +18,10 @@
- ############################# GENERATE C++ PROTO FILES ###################################
- add_custom_target(parsers DEPENDS nvonnxparser)
- 
--add_definitions("-D_PROTOBUF_INSTALL_DIR=${Protobuf_INSTALL_DIR}")
--add_compile_options("-Dgoogle=google_trtrepack")
-+if(BUILD_PROTOBUF)
-+    add_definitions("-D_PROTOBUF_INSTALL_DIR=${Protobuf_INSTALL_DIR}")
-+    add_compile_options("-Dgoogle=google_trtrepack")
 +endif()
- set(TENSORRT_ROOT ${PROJECT_SOURCE_DIR})
- set(TENSORRT_BUILD ${TRT_OUT_DIR})
  
-@@ -33,6 +35,7 @@
- 
- include_directories(
-    ${Protobuf_INCLUDE_DIR}
-+   ${PROJECT_SOURCE_DIR}/include
- )
- 
- add_subdirectory(onnx)
-Index: git/parsers/onnx/CMakeLists.txt
-===================================================================
---- git.orig/parsers/onnx/CMakeLists.txt
-+++ git/parsers/onnx/CMakeLists.txt
-@@ -20,10 +20,6 @@
- 
- set(PARSER_LINKER_SCRIPT  ${ONNX2TRT_ROOT}/libnvonnxparser.version)
- 
--# Find length of source directory used to pad filename in Status.hpp
--string(LENGTH "${CMAKE_SOURCE_DIR}/" SOURCE_LENGTH)
--add_definitions("-DSOURCE_LENGTH=${SOURCE_LENGTH}")
--
- #--------------------------------------------------
- # Version information
- #--------------------------------------------------
+ set(TENSORRT_ROOT ${TensorRT_SOURCE_DIR})
+ set(TENSORRT_INCLUDE_DIR "${TensorRT_SOURCE_DIR}/include")
+diff --git a/plugin/CMakeLists.txt b/plugin/CMakeLists.txt
+index fce5e0c..6c8ce6a 100644
+--- a/plugin/CMakeLists.txt
++++ b/plugin/CMakeLists.txt
+@@ -129,7 +129,6 @@ if(NOT MSVC)
+         "LINKER:-Bsymbolic"
+         "LINKER:--no-undefined"
+         "LINKER:--no-as-needed"
+-        "$<$<CONFIG:Release>:LINKER:--strip-all>"
+     )
+ else()
+     set(trt_plugins_link_options)
+@@ -210,7 +209,6 @@ if (NOT MSVC)
+         "LINKER:-Bsymbolic"
+         "LINKER:--no-undefined"
+         "LINKER:--no-as-needed"
+-        "$<$<CONFIG:Release>:LINKER:--strip-all>"
+     )
+ else()
+     set(trt_vc_plugins_link_options)
