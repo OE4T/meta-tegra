@@ -18,6 +18,7 @@ DEPENDS = " \
     elfutils \
     libtirpc \
     ldconfig-native \
+    rpcsvc-proto-native \
 "
 LICENSE = "Apache-2.0 AND MIT"
 
