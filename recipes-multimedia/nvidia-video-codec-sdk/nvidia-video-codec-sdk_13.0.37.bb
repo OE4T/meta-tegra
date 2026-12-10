@@ -1,6 +1,6 @@
 DESCRIPTION = "NVIDIA Video Codec SDK headers and sample applications"
 HOMEPAGE = "https://developer.nvidia.com/video-codec-sdk"
-LICENSE = "LicenseRef-Proprietary"
+LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://usr/share/doc/${BPN}/copyright;md5=b51ea6591c7d5bdca51ff0e8ed4b333e"
 
 inherit l4t_deb_pkgfeed cmake pkgconfig cuda
