@@ -3,26 +3,48 @@ From: Matt Madison <matt@madison.systems>
 Date: Mon, 14 Oct 2024 02:19:11 -0700
 Subject: [PATCH] Fixups for cross building in OE
 
+* Drop the $ORIGIN rpath, which is only useful for the libraries
+  shipped with the standalone wheels.
+* Use the pybind11 from the sysroot instead of fetching it at build
+  time.
+
 Upstream-Status: Inappropriate [OE-specific]
 Signed-off-by: Matt Madison <matt@madison.systems>
+Signed-off-by: Ilies CHERGUI <ichergui@nvidia.com>
 ---
- python/CMakeLists.txt | 5 -----
- 1 file changed, 5 deletions(-)
+ cmake/modules/FetchPyBind11.cmake | 7 +++++++
+ python/CMakeLists.txt             | 2 --
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
+diff --git a/cmake/modules/FetchPyBind11.cmake b/cmake/modules/FetchPyBind11.cmake
+index cf868f1..472d630 100644
+--- a/cmake/modules/FetchPyBind11.cmake
++++ b/cmake/modules/FetchPyBind11.cmake
+@@ -14,6 +14,13 @@
+ 
+ include_guard()
+ 
++# Prefer an installed pybind11 over fetching one at build time.
++find_package(pybind11 CONFIG QUIET)
++if(pybind11_FOUND)
++    message(STATUS "Using installed pybind11 ${pybind11_VERSION}")
++    return()
++endif()
++
+ # This is set and immediately overwritten intentionally. It's here to document the public repo, and to provide the boilerplate we'd use if we ever ship it publicly:
+ set(_pybind11_default_repo "https://github.com/pybind/pybind11.git")
+ 
 diff --git a/python/CMakeLists.txt b/python/CMakeLists.txt
-index 6666511d..4b003d20 100644
+index d07271d..01b7e47 100644
 --- a/python/CMakeLists.txt
 +++ b/python/CMakeLists.txt
-@@ -319,11 +319,6 @@ set(CPP_STANDARD
-     CACHE STRING "CPP Standard Version")
- set(CMAKE_CXX_STANDARD ${CPP_STANDARD})
-
--if(NOT MSVC)
--    # This allows us to use TRT libs shipped with standalone wheels.
--    set(CMAKE_SHARED_LINKER_FLAGS -Wl,-rpath=$ORIGIN:$ORIGIN/../${TENSORRT_MODULE}_libs)
--endif()
--
- # -------- PATHS --------
- message(STATUS "EXT_PATH: ${EXT_PATH}")
- message(STATUS "TENSORRT_BUILD: ${TENSORRT_BUILD}")
---
+@@ -111,9 +111,7 @@ function(createBindingLibrary moduleName pyVersion)
+             pybind11::windows_extras
+         )
+     else()
+-        # This allows us to use TRT libs shipped with standalone wheels.
+         set_target_properties(${libName} PROPERTIES SKIP_BUILD_RPATH ON)
+-        target_link_options(${libName} PRIVATE "LINKER:--rpath=$ORIGIN,--disable-new-dtags")
+     endif()
+ 
+     # Find the main python headers in the relevant python<ver> subfolder in the externals.
