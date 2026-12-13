@@ -14,7 +14,6 @@ SRC_URI += "\
     file://0001-Update-Makefile-for-OE-compatibility.patch;striplevel=3 \
     file://tee-supplicant.service.in \
     file://tee-supplicant.sh.in \
-    file://tee-ftpm-modprobe.service \
 "
 
 DEPENDS = "optee-os-tadevkit util-linux-libuuid"
@@ -45,13 +44,9 @@ do_install() {
     install -d ${D}${systemd_system_unitdir} ${D}${sysconfdir}/init.d
     install -m 0644 ${B}/tee-supplicant.service ${D}${systemd_system_unitdir}/
     install -m 0755 ${B}/tee-supplicant.sh ${D}${sysconfdir}/init.d/tee-supplicant
-
-    if [ "${OPTEE_ENABLE_FTPM}" = "1" ]; then
-        install -m 0644 ${UNPACKDIR}/tee-ftpm-modprobe.service ${D}${systemd_system_unitdir}/
-    fi
 }
 
-SYSTEMD_SERVICE:${PN} = "tee-supplicant.service ${@'tee-ftpm-modprobe.service' if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''}"
+SYSTEMD_SERVICE:${PN} = "tee-supplicant.service"
 INITSCRIPT_PACKAGES = "${PN}"
 INITSCRIPT_NAME:${PN} = "tee-supplicant"
 INITSCRIPT_PARAMS:${PN} = "start 10 1 2 3 4 5 . stop 90 0 6 ."
