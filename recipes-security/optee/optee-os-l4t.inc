@@ -7,7 +7,10 @@ LIC_FILES_CHKSUM = " \
     file://LICENSE.NVIDIA;md5=5c5fdb4106f8f874e7f96eed38030b85 \
 "
 
-SRC_URI:append = " file://0001-core-Fix-GCC-15-build-errors.patch;striplevel=2"
+SRC_URI:append = " \
+    file://0001-core-Fix-GCC-15-build-errors.patch;striplevel=2 \
+    file://0001-jetson-ftpm-helper-distinguish-ree-os-state.patch \
+"
 
 OPTEEMACHINE ?= "invalid"
 OPTEEMACHINE:tegra ?= "tegra"

@@ -1,0 +1,41 @@
+From: Sam Wang <pt.skyin@gmail.com>
+Subject: [PATCH] pta: jetson_ftpm_helper: distinguish REE_OS state from BOOT
+
+Distinguish TEE_REE_STATE_REE_OS from TEE_REE_STATE_BOOT in
+FTPM_HELPER_PTA_CMD_PING_NS so optee_ftpm can reject premature Linux
+sessions while leaving UEFI early boot (BOOT) untouched.
+
+Upstream-Status: Pending
+Signed-off-by: Sam Wang <pt.skyin@gmail.com>
+---
+ core/pta/tegra/jetson_ftpm_helper_pta.c    | 2 ++
+ lib/libutee/include/pta_jetson_ftpm_helper.h | 1 +
+ 2 files changed, 3 insertions(+)
+
+diff --git a/core/pta/tegra/jetson_ftpm_helper_pta.c b/core/pta/tegra/jetson_ftpm_helper_pta.c
+index 1111111..2222222 100644
+--- a/core/pta/tegra/jetson_ftpm_helper_pta.c
++++ b/core/pta/tegra/jetson_ftpm_helper_pta.c
+@@ -119,6 +119,8 @@ static TEE_Result ping_ns_world(uint32_t ptypes,
+ 	state = tee_get_ree_state();
+ 	if (state == TEE_REE_STATE_REE_SUPP)
+ 		params[0].value.a = FTPM_HELPER_PTA_NS_STATE_READY;
++	else if (state == TEE_REE_STATE_REE_OS)
++		params[0].value.a = FTPM_HELPER_PTA_NS_STATE_OS_ONLY;
+ 	else
+ 		params[0].value.a = FTPM_HELPER_PTA_NS_STATE_NOT_READY;
+ 
+diff --git a/lib/libutee/include/pta_jetson_ftpm_helper.h b/lib/libutee/include/pta_jetson_ftpm_helper.h
+index 1111111..2222222 100644
+--- a/lib/libutee/include/pta_jetson_ftpm_helper.h
++++ b/lib/libutee/include/pta_jetson_ftpm_helper.h
+@@ -23,6 +23,7 @@
+ 
+ #define FTPM_HELPER_PTA_NS_STATE_NOT_READY	0xff000001
+ #define FTPM_HELPER_PTA_NS_STATE_READY		0xff000002
++#define FTPM_HELPER_PTA_NS_STATE_OS_ONLY	0xff000003
+ #define FTPM_HELPER_PTA_OFFLINE_PROV_MODE	0xff00000a
+ #define FTPM_HELPER_PTA_ONLINE_PROV_MODE	0xff00000b
+ #define FTPM_HELPER_PTA_UNKNOWN_PROV_MODE	0xff00000c
+-- 
+2.43.0

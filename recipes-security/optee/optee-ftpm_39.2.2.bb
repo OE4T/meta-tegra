@@ -8,6 +8,8 @@ TEGRA_SRC_SUBARCHIVE_OPTS = "--strip-components=1 optee/optee_ftpm"
 TEGRA_SRC_SUBARCHIVE_OPTS += "--strip-components=1 optee/samples"
 TEGRA_SRC_SUBARCHIVE_OPTS += "--strip-components=1 optee/optee_os"
 
+SRC_URI:append = " file://0001-ftpm-enable-tee-bus-enum-and-reject-premature-ree-os.patch"
+
 DEPENDS += "optee-os-tadevkit optee-client"
 DEPENDS:append:libc-musl = " argp-standalone"
 

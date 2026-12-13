@@ -1,0 +1,67 @@
+From: Sam Wang <pt.skyin@gmail.com>
+Subject: [PATCH] fTPM: enable tee bus enumeration and reject premature REE_OS sessions
+
+Mark the fTPM TA with TA_FLAG_DEVICE_ENUM_SUPP so Linux's optee_bus_scan()
+registers it on tee_bus_type only after TEE_REE_STATE_REE_SUPP is set.
+Also reject TA_OpenSessionEntryPoint() with TEE_ERROR_BUSY if Linux opens a
+session while normal world is still in TEE_REE_STATE_REE_OS (before
+tee-supplicant is ready), preventing /dev/tpm0 from silently binding to an
+unmanufactured RAM-only early-boot instance.
+
+Upstream-Status: Pending
+Signed-off-by: Sam Wang <pt.skyin@gmail.com>
+---
+ fTPM.c                            | 14 ++++++++++++--
+ include/user_ta_header_defines.h  |  3 ++-
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/fTPM.c b/fTPM.c
+index 1111111..2222222 100644
+--- a/fTPM.c
++++ b/fTPM.c
+@@ -164,6 +164,8 @@ static TEE_Result ping_ns_world(void)
+ 
+     if (params[0].value.a == FTPM_HELPER_PTA_NS_STATE_READY)
+         rc = TEE_SUCCESS;
++    else if (params[0].value.a == FTPM_HELPER_PTA_NS_STATE_OS_ONLY)
++        rc = TEE_ERROR_BUSY;
+     else
+         rc = TEE_ERROR_BAD_STATE;
+ 
+@@ -409,9 +411,17 @@ TEE_Result TA_OpenSessionEntryPoint(uint32_t    param_types,
+     }
+ 
+     // Check normal world status to re-init fTPM
+-    if (!fTPMInitialized &&
+-        (TEE_SUCCESS == ping_ns_world()))
+-        TA_CreateEntryPoint();
++    if (!fTPMInitialized) {
++        TEE_Result rc = ping_ns_world();
++
++        if (rc == TEE_SUCCESS) {
++            TA_CreateEntryPoint();
++        } else if (rc == TEE_ERROR_BUSY) {
++            // Normal world OS is up, but tee-supplicant is not ready yet.
++            fTPMSessionActive = false;
++            return TEE_ERROR_BUSY;
++        }
++    }
+ 
+     // If return value != TEE_SUCCESS the session will not be created.
+     return TEE_SUCCESS;
+diff --git a/include/user_ta_header_defines.h b/include/user_ta_header_defines.h
+index 1111111..2222222 100644
+--- a/include/user_ta_header_defines.h
++++ b/include/user_ta_header_defines.h
+@@ -54,7 +54,8 @@
+ 
+ #define TA_FLAGS                (TA_FLAG_SINGLE_INSTANCE | \
+ 				 TA_FLAG_INSTANCE_KEEP_ALIVE | \
+-				 TA_FLAG_INSTANCE_KEEP_CRASHED)
++				 TA_FLAG_INSTANCE_KEEP_CRASHED | \
++				 TA_FLAG_DEVICE_ENUM_SUPP)
+ #define TA_STACK_SIZE           (64 * 1024)
+ #define TA_DATA_SIZE            (32 * 1024)
+ 
+-- 
+2.43.0
