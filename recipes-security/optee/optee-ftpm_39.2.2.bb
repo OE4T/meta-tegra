@@ -23,7 +23,9 @@ EXTRA_OEMAKE += " \
     OPTEE_OS_DIR=${UNPACKDIR}/optee_os \
     CFG_TA_MEASURED_BOOT=y \
     CFG_USE_PLATFORM_EPS=y \
+    BINARY=${OPTEE_FTPM_UUID} \
 "
+EXTRA_OEMAKE:append:tegra264 = " CFG_FTPM_USE_INTERNAL_UUID=y"
 
 do_compile() {
     oe_runmake -C ${S} all
@@ -32,10 +34,10 @@ do_compile[cleandirs] = "${B}"
 
 do_install() {
     install -d ${D}${nonarch_base_libdir}/optee_armtz
-    install -m 0644 ${B}/bc50d971-d4c9-42c4-82cb-343fb7f37896.ta ${D}${nonarch_base_libdir}/optee_armtz
+    install -m 0644 ${B}/${OPTEE_FTPM_UUID}.ta ${D}${nonarch_base_libdir}/optee_armtz
 
-    install -D -m 0755 ${B}/bc50d971-d4c9-42c4-82cb-343fb7f37896.stripped.elf -t ${D}${includedir}/optee/early_ta/optee_ftpm
+    install -D -m 0755 ${B}/${OPTEE_FTPM_UUID}.stripped.elf -t ${D}${includedir}/optee/early_ta/optee_ftpm
 }
 
-FILES:${PN} += "${nonarch_base_libdir}/optee_armtz/bc50d971-d4c9-42c4-82cb-343fb7f37896.ta"
+FILES:${PN} += "${nonarch_base_libdir}/optee_armtz/${OPTEE_FTPM_UUID}.ta"
 INSANE_SKIP:${PN} = "already-stripped"

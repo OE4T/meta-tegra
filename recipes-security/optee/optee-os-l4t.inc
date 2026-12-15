@@ -16,6 +16,8 @@ OPTEE_ARCH = "null"
 OPTEE_ARCH:aarch64 = "arm64"
 
 NV_CCC_PREBUILT = "${S}/prebuilt/${OPTEE_NV_PLATFORM}/libcommon_crypto.a"
+NV_OPTEE_PRIVATE_PREBUILT = ""
+NV_OPTEE_PRIVATE_PREBUILT:tegra264 = "${S}/prebuilt/${OPTEE_NV_PLATFORM}/liboptee_private.a"
 
 S = "${UNPACKDIR}/optee_os"
 B = "${WORKDIR}/build"
@@ -34,6 +36,7 @@ EXTRA_OEMAKE += "\
     CROSS_COMPILE_core=${HOST_PREFIX} \
     CROSS_COMPILE_ta_${OPTEE_ARCH}=${HOST_PREFIX} \
     ${@' NV_CCC_PREBUILT=${NV_CCC_PREBUILT}' if d.getVar('NV_CCC_PREBUILT') else ''} \
+    ${@' NV_OPTEE_PRIVATE_PREBUILT=${NV_OPTEE_PRIVATE_PREBUILT}' if d.getVar('NV_OPTEE_PRIVATE_PREBUILT') else ''} \
     ${@d.getVar('FTPM_CFG') if d.getBool('OPTEE_ENABLE_FTPM') else ''} \
 "
 
