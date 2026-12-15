@@ -29,6 +29,14 @@ FTPM_CFG = " \
     CFG_REE_STATE=y \
     CFG_JETSON_FTPM_HELPER_PTA=y \
 "
+FTPM_CFG:append:tegra264 = " \
+    CFG_FTPM_USE_INTERNAL_UUID=y \
+    CFG_TEGRA_DTPM_PTA=y \
+    CFG_TEGRA_DTPM_REPLAY_EVENT_LOG=y \
+    CFG_TEGRA_DTPM_QSPI=y \
+"
+OPTEE_FTPM_UUID = "bc50d971-d4c9-42c4-82cb-343fb7f37896"
+OPTEE_FTPM_UUID:tegra264 = "a5a64171-c3b9-4c4d-92ca-5e8b5a8f1d7e"
 
 # Common to all of the builds
 EXTRA_OEMAKE = "\
