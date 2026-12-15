@@ -9,7 +9,12 @@ DEPENDS += "${@'optee-ftpm' if d.getBool('OPTEE_ENABLE_FTPM') else ''}"
 
 EARLY_TA_PATHS_FTPM = " \
                         ${STAGING_INCDIR}/optee/early_ta/ftpm-helper/a6a3a74a-77cb-433a-990c-1dfb8a3fbc4c.stripped.elf \
-                        ${STAGING_INCDIR}/optee/early_ta/optee_ftpm/bc50d971-d4c9-42c4-82cb-343fb7f37896.stripped.elf \
+                        ${STAGING_INCDIR}/optee/early_ta/optee_ftpm/${OPTEE_FTPM_UUID}.stripped.elf \
+"
+EARLY_TA_PATHS_FTPM:tegra264 = " \
+                        ${STAGING_INCDIR}/optee/early_ta/tpm-dispatcher/bc50d971-d4c9-42c4-82cb-343fb7f37896.stripped.elf \
+                        ${STAGING_INCDIR}/optee/early_ta/optee_ftpm/${OPTEE_FTPM_UUID}.stripped.elf \
+                        ${STAGING_INCDIR}/optee/early_ta/ftpm-helper/a6a3a74a-77cb-433a-990c-1dfb8a3fbc4c.stripped.elf \
 "
 
 EXTRA_OEMAKE += "\
