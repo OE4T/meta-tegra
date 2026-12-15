@@ -112,14 +112,14 @@ def tegra_initrd_image(d):
     if d.getVar('IMAGE_UBOOT'):
         return ''
     if d.getVar('INITRAMFS_IMAGE'):
-        return '' if bb.utils.to_boolean(d.getVar('INITRAMFS_IMAGE_BUNDLE')) else '${INITRAMFS_IMAGE}'
+        return '' if d.getBool('INITRAMFS_IMAGE_BUNDLE') else '${INITRAMFS_IMAGE}'
     return ''
 
 INITRD_IMAGE ?= "${@tegra_initrd_image(d)}"
 
 def tegra_kernel_image(d):
     if d.getVar('INITRAMFS_IMAGE'):
-        if bb.utils.to_boolean(d.getVar('INITRAMFS_IMAGE_BUNDLE')):
+        if d.getBool('INITRAMFS_IMAGE_BUNDLE'):
             img = '${DEPLOY_DIR_IMAGE}/${KERNEL_IMAGETYPE}-${INITRAMFS_LINK_NAME}.cboot'
         else:
             img = '${DEPLOY_DIR_IMAGE}/${INITRD_IMAGE}-${MACHINE}.cboot'
