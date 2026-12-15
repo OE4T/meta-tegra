@@ -1,0 +1,53 @@
+From 97e408a01727368f55c097fe95aac31c5d937239 Mon Sep 17 00:00:00 2001
+From: Marcos Chien <marcosc@nvidia.com>
+Date: Wed, 16 Dec 2026 11:04:11 +0800
+Subject: [PATCH] t264: Remove the Linux fTPM device-tree node
+
+Remove the fTPM node that UEFI enables in the kernel device tree.
+Use supplicant-stage TEE-bus enumeration to prevent an early
+platform probe before supplicant-backed storage is ready.
+
+Keep the overlay artifact for existing flash and package references.
+Linux discovery no longer depends on UEFI's fTPM availability
+decision. UEFI's direct TA access for measured boot is unchanged.
+
+Upstream-Status: Backport [NVIDIA]
+Signed-off-by: Marcos Chien <marcosc@nvidia.com>
+Reviewed-by: Joseph Lo <josephl@nvidia.com>
+Signed-off-by: Ilies CHERGUI <ichergui@nvidia.com>
+---
+ overlay/tegra264-ftpm.dts | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/overlay/tegra264-ftpm.dts b/overlay/tegra264-ftpm.dts
+index 9363120..c2dc5ff 100644
+--- a/overlay/tegra264-ftpm.dts
++++ b/overlay/tegra264-ftpm.dts
+@@ -1,5 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+-// SPDX-FileCopyrightText: Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
++// SPDX-FileCopyrightText: Copyright (c) 2025-2026, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+ // Jetson Device-tree overlay for fTPM driver.
+ 
+ /dts-v1/;
+@@ -15,12 +15,11 @@
+ 			sw-modules = "kernel";
+ 		};
+ 		__overlay__ {
+-			firmware {
+-				ftpm {
+-					compatible = "microsoft,ftpm";
+-					status = "disabled";
+-				};
+-			};
++			/*
++			 * Keep this overlay for existing flash and package references.
++			 * Linux discovers fTPM through late TEE-bus enumeration.
++			 * A DT node would allow UEFI to enable a competing early probe.
++			 */
+ 		};
+ 	};
+ };
+-- 
+2.43.0
+
