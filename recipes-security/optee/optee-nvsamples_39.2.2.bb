@@ -11,6 +11,7 @@ TEGRA_SRC_SUBARCHIVE_OPTS = "--strip-components=1 optee/samples"
 SRC_URI += " \
     file://0001-Update-makefiles-for-OE-builds.patch \
     file://0002-tpm-dispatcher-Update-makefiles-for-OE-builds.patch \
+    file://0003-tpm-dispatcher-Reopen-fTPM-during-Linux-handoff.patch \
 "
 
 DEPENDS += "optee-os-tadevkit optee-client"
