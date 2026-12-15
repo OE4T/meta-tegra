@@ -69,7 +69,7 @@ RDEPENDS:${PN} = "tegra-helper-scripts python3-pyyaml bash"
 
 INHIBIT_PACKAGE_STRIP = "1"
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 # Some of the prebuilt tools are for 32-bit x86 instead of x86-64
 INSANE_SKIP:${PN} = "arch"
 

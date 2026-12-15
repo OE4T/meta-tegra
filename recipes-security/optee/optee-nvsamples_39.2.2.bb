@@ -61,5 +61,5 @@ RDEPENDS:${PN} = " \
     if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''} \
 "
 RRECOMMENDS:${PN} = " ${@ 'tegra-configs-udev' if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''}"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 INSANE_SKIP:${PN} = "already-stripped"

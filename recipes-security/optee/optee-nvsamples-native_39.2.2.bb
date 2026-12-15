@@ -23,4 +23,4 @@ do_install() {
     install -m 0755 ${S}/hwkey-agent/host/tool/gen_ekb/gen_ekb.py ${D}${bindir}
 }
 
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True

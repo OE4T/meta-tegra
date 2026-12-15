@@ -43,7 +43,7 @@ do_install() {
 }
 
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 INSANE_SKIP = "dev-so ldflags"
 INSANE_SKIP:append:libc-musl = " file-rdeps"

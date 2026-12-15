@@ -68,7 +68,7 @@ RREPLACES:${PN}:tegra = "linux-firmware-nvidia-tegra"
 RCONFLICTS:${PN}:tegra = "linux-firmware-nvidia-tegra"
 
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 PACKAGE_ARCH = "${SOC_FAMILY_PKGARCH}"
 INSANE_SKIP:${PN}-tegra264 = "arch"
