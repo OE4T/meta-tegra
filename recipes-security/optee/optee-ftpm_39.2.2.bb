@@ -8,6 +8,8 @@ TEGRA_SRC_SUBARCHIVE_OPTS = "--strip-components=1 optee/optee_ftpm"
 TEGRA_SRC_SUBARCHIVE_OPTS += "--strip-components=1 optee/samples"
 TEGRA_SRC_SUBARCHIVE_OPTS += "--strip-components=1 optee/optee_os"
 
+SRC_URI += "file://0001-ftpm-Enumerate-the-public-TA-after-supplicant.patch"
+
 DEPENDS += "optee-os-tadevkit optee-client"
 DEPENDS:append:libc-musl = " argp-standalone"
 

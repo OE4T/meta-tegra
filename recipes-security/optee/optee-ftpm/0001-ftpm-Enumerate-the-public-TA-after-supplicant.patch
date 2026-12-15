@@ -1,0 +1,58 @@
+From 6e32e3448ac44ffc0a5bc553097598ff6630d865 Mon Sep 17 00:00:00 2001
+From: Marcos Chien <marcosc@nvidia.com>
+Date: Tue, 15 Dec 2026 09:29:22 +0800
+Subject: [PATCH] ftpm: Enumerate the public TA after supplicant
+
+Advertise the public fTPM TA during supplicant-stage device
+enumeration. Keep the internal UUID private to the dispatcher.
+
+Apply the internal UUID define to generated TA sources as well,
+so the TA header uses the internal UUID and enumeration flags.
+
+Upstream-Status: Backport [NVIDIA]
+Tested-by: Marcos Chien <marcosc@nvidia.com>
+Reviewed-by: Joseph Lo <josephl@nvidia.com>
+Signed-off-by: Ilies CHERGUI <ichergui@nvidia.com>
+---
+ include/user_ta_header_defines.h | 5 ++++-
+ sub.mk                           | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/include/user_ta_header_defines.h b/include/user_ta_header_defines.h
+index 5398042..0bff633 100644
+--- a/include/user_ta_header_defines.h
++++ b/include/user_ta_header_defines.h
+@@ -58,13 +58,16 @@
+  */
+ #ifdef CFG_FTPM_INTERNAL_UUID
+ #define TA_UUID		CFG_FTPM_INTERNAL_UUID
++#define FTPM_DEVICE_ENUM_FLAGS  0
+ #else
+ #define TA_UUID		TA_FTPM_UUID
++#define FTPM_DEVICE_ENUM_FLAGS  TA_FLAG_DEVICE_ENUM_SUPP
+ #endif
+ 
+ #define TA_FLAGS                (TA_FLAG_SINGLE_INSTANCE | \
+ 				 TA_FLAG_INSTANCE_KEEP_ALIVE | \
+-				 TA_FLAG_INSTANCE_KEEP_CRASHED)
++				 TA_FLAG_INSTANCE_KEEP_CRASHED | \
++				 FTPM_DEVICE_ENUM_FLAGS)
+ #define TA_STACK_SIZE           (64 * 1024)
+ #define TA_DATA_SIZE            (32 * 1024)
+ 
+diff --git a/sub.mk b/sub.mk
+index 921079d..fdfef7d 100644
+--- a/sub.mk
++++ b/sub.mk
+@@ -13,7 +13,7 @@ CFG_FTPM_TA_TEE_STORAGE_ID ?= TEE_STORAGE_PRIVATE
+ ifeq ($(CFG_FTPM_USE_INTERNAL_UUID),y)
+ FTPM_INTERNAL_UUID := { 0xa5a64171, 0xc3b9, 0x4c4d, \
+     { 0x92, 0xca, 0x5e, 0x8b, 0x5a, 0x8f, 0x1d, 0x7e } }
+-cppflags-y += -DCFG_FTPM_INTERNAL_UUID='$(FTPM_INTERNAL_UUID)'
++global-cppflags-y += -DCFG_FTPM_INTERNAL_UUID='$(FTPM_INTERNAL_UUID)'
+ endif
+ 
+ #
+-- 
+2.43.0
+
