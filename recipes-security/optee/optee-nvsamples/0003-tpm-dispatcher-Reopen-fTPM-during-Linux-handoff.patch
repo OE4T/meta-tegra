@@ -1,0 +1,132 @@
+From d2a5fe75d9d04bd9d54f9f433e198a7cc4af77b6 Mon Sep 17 00:00:00 2001
+From: Marcos Chien <marcosc@nvidia.com>
+Date: Fri, 04 Dec 2026 09:50:25 +0800
+Subject: [PATCH] tpm-dispatcher: Reopen fTPM during Linux handoff
+
+The dispatcher keeps the fTPM backend session that UEFI opened before
+tee-supplicant was ready. When Linux reuses that session, fTPM skips its
+session-open storage readiness check. TPM commands can report success
+while NV changes remain in RAM. After reboot, persistent handles and NV
+indices disappear, object access fails with 0x18B, and the TPM returns
+to lockout with zeroed DA parameters.
+
+Close the cached fTPM backend session when the dispatcher client session
+closes. Reopen the backend on the next fTPM Submit or PPI request so it
+can initialize persistent NV storage once tee-supplicant is ready.
+
+Upstream-Status: Backport [NVIDIA]
+Signed-off-by: Marcos Chien <marcosc@nvidia.com>
+Reviewed-by: Joseph Lo <josephl@nvidia.com>
+Tested-by: Marcos Chien <marcosc@nvidia.com>
+Signed-off-by: Ilies CHERGUI <ichergui@nvidia.com>
+---
+Adapted to the L4T 39.2.2 tpm-dispatcher sources:
+- Re-indented to the 4-space style of the 39.2.2 file, with braces on
+  single-statement ifs as in the surrounding code.
+- init_ftpm_backend() hunk rewritten: the 39.2.2 file has no
+  g_dispatcher.required_backend field, so the upstream
+  required_backend != TPM_BACKEND_FTPM guard is not carried. The
+  idempotent early return, the local session handle and the new
+  close_ftpm_session() helper are unchanged in behaviour.
+- cmd_emulate_ppi() hunk rewritten: the 39.2.2 "Ensure fTPM session is
+  open" block uses braces, so the upstream context did not match. It is
+  replaced by an unconditional init_ftpm_backend() call, as upstream.
+- The submit_to_backend(), TA_DestroyEntryPoint() and
+  TA_CloseSessionEntryPoint() hunks match upstream apart from indentation.
+
+ tpm-dispatcher/ta/tpm_dispatcher_ta.c | 39 +++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
+
+diff --git a/tpm-dispatcher/ta/tpm_dispatcher_ta.c b/tpm-dispatcher/ta/tpm_dispatcher_ta.c
+index f2d79ad..6e20109 100644
+--- a/tpm-dispatcher/ta/tpm_dispatcher_ta.c
++++ b/tpm-dispatcher/ta/tpm_dispatcher_ta.c
+@@ -177,22 +177,38 @@ static TEE_Result init_ftpm_backend(void)
+ {
+     TEE_Result res;
+     TEE_UUID ftpm_uuid = FTPM_INTERNAL_TA_UUID;
++    TEE_TASessionHandle session = TEE_HANDLE_NULL;
+     uint32_t ret_origin;
+ 
++    if (g_ftpm_session != TEE_HANDLE_NULL) {
++        return TEE_SUCCESS;
++    }
++
+     DMSG("Attempting fTPM initialization");
+ 
+     /* Open session to fTPM TA (using internal UUID) */
+     res = TEE_OpenTASession(&ftpm_uuid, TPM_DISPATCHER_BACKEND_TIMEOUT_MS,
+-                            0, NULL, &g_ftpm_session, &ret_origin);
++                            0, NULL, &session, &ret_origin);
+     if (res != TEE_SUCCESS) {
+         EMSG("Failed to open fTPM session: 0x%x", res);
+         return res;
+     }
+ 
++    g_ftpm_session = session;
+     IMSG("fTPM backend initialized");
+     return TEE_SUCCESS;
+ }
+ 
++static void close_ftpm_session(void)
++{
++    if (g_ftpm_session == TEE_HANDLE_NULL) {
++        return;
++    }
++
++    TEE_CloseTASession(g_ftpm_session);
++    g_ftpm_session = TEE_HANDLE_NULL;
++}
++
+ /**
+  * @brief Select and lock the active TPM backend
+  *
+@@ -267,6 +283,11 @@ static TEE_Result submit_to_backend(const void *cmd_buf, uint32_t cmd_size,
+                                   DTPM_PTA_CMD_SUBMIT,
+                                   param_types, params, &ret_origin);
+     } else if (g_dispatcher.active_backend == TPM_BACKEND_FTPM) {
++        res = init_ftpm_backend();
++        if (res != TEE_SUCCESS) {
++            return res;
++        }
++
+         /* Submit to fTPM */
+         res = TEE_InvokeTACommand(g_ftpm_session, TPM_DISPATCHER_BACKEND_TIMEOUT_MS,
+                                   FTPM_TA_CMD_SUBMIT,
+@@ -388,12 +409,9 @@ static TEE_Result cmd_emulate_ppi(uint32_t param_types, TEE_Param params[4])
+         return TEE_ERROR_BAD_STATE;
+     }
+ 
+-    /* Ensure fTPM session is open */
+-    if (g_ftpm_session == TEE_HANDLE_NULL) {
+-        res = init_ftpm_backend();
+-        if (res != TEE_SUCCESS) {
+-            return res;
+-        }
++    res = init_ftpm_backend();
++    if (res != TEE_SUCCESS) {
++        return res;
+     }
+ 
+     /* Forward PPI command to fTPM backend */
+@@ -514,10 +532,7 @@ void TA_DestroyEntryPoint(void)
+         g_dtpm_session = TEE_HANDLE_NULL;
+     }
+ 
+-    if (g_ftpm_session != TEE_HANDLE_NULL) {
+-        TEE_CloseTASession(g_ftpm_session);
+-        g_ftpm_session = TEE_HANDLE_NULL;
+-    }
++    close_ftpm_session();
+ 
+     IMSG("TPM Dispatcher TA destroyed");
+ }
+@@ -532,6 +547,8 @@ TEE_Result TA_OpenSessionEntryPoint(uint32_t param_types __unused,
+ 
+ void TA_CloseSessionEntryPoint(void *sess_ctx __unused)
+ {
++    /* Let the next caller run the fTPM open-session initialization. */
++    close_ftpm_session();
+     IMSG("TPM Dispatcher session closed");
+ }
+ 
