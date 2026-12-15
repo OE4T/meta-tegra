@@ -108,7 +108,7 @@ RDEPENDS:${PN}:append:tegra = " tegra-libraries-cuda"
 python() {
     if bb.data.inherits_class('meson', d) and 'cuda' in d.getVar('OVERRIDES').split(':') and d.getVar('CLASSOVERRIDE') == 'class-target':
         d.appendVarFlag('do_write_config', 'postfuncs', ' meson_cuda_cross_config')
-        d.setVarFlag('CUFLAGS', 'export', '1')
+        d.setVarFlag('CUFLAGS', 'export', True)
     if bb.data.inherits_class('ccache', d):
         d.appendVar('DEPENDS', ' cuda-compiler-check-native')
         if (d.getVar('CCACHE_COMPILERCHECK') or '') != '':

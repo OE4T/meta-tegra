@@ -89,7 +89,7 @@ TEGRA_EKB_FUSE_KEY = ""
 TEGRA_EKB_FUSE_KEY:tegra234 = "${TEGRA_EKB_OEM_K1}"
 TEGRA_EKB_FUSE_KEY:tegra264 = "${TEGRA_EKB_OEM_KDK1}"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile() {
     if [ -s "${TEGRA_EKB_FUSE_KEY}" ]; then

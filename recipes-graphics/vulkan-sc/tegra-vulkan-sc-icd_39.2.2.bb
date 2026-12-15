@@ -14,8 +14,8 @@ SRC_URI[main.sha256sum] = "874c32a600485cd4b14cfac2379907630fc6cac110f695e230384
 
 S = "${UNPACKDIR}/${BP}"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${sysconfdir}/vulkansc/icd.d

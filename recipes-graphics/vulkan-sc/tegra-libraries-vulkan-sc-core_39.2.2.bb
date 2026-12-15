@@ -20,8 +20,8 @@ SRC_URI[main.sha256sum] = "${MAINSUM}"
 
 S = "${UNPACKDIR}/${BP}"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install:tegra234() {
     install -d ${D}${libdir}

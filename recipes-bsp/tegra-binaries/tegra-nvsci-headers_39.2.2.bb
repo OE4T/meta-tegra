@@ -14,8 +14,8 @@ S = "${UNPACKDIR}"
 
 NVSCI_HEADER_SRC = "${S}/usr/src/jetson_sipl_api/sipl/include/nvsci"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${includedir}

@@ -18,8 +18,8 @@ REQUIRED_DISTRO_FEATURES = "systemd"
 
 S = "${UNPACKDIR}"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${sysconfdir}/systemd/network

@@ -20,7 +20,7 @@ def generate_flashvar_settings(d):
 
 INHIBIT_DEFAULT_DEPS = "1"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile() {
     rm -f flashvars

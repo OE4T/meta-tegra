@@ -62,7 +62,7 @@ B = "${WORKDIR}/build"
 
 TOOLCHAIN = "gcc"
 
-LDFLAGS[unexport] = "1"
+LDFLAGS[unexport] = True
 
 do_configure[cleandirs] += "${B}"
 

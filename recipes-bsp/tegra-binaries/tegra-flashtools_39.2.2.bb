@@ -25,7 +25,7 @@ COMPATIBLE_HOST:class-native = ""
 INHIBIT_DEFAULT_DEPS = "1"
 DEPENDS = "tegra-helper-scripts python3-pyyaml"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 BINDIR = "${bindir}/tegra-flash"
 

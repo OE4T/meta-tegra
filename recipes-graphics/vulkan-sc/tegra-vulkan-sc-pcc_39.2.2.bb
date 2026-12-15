@@ -14,8 +14,8 @@ SRC_URI[main.sha256sum] = "2dd733c4f8bd2f806c91e53cb32e2e16fe352da68130325e4fa31
 
 S = "${UNPACKDIR}/${BP}"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${bindir}

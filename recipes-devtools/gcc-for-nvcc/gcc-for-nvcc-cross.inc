@@ -118,11 +118,11 @@ do_install () {
 
 }
 
-do_package[noexec] = "1"
-do_packagedata[noexec] = "1"
-do_package_write_ipk[noexec] = "1"
-do_package_write_rpm[noexec] = "1"
-do_package_write_deb[noexec] = "1"
+do_package[noexec] = True
+do_packagedata[noexec] = True
+do_package_write_ipk[noexec] = True
+do_package_write_rpm[noexec] = True
+do_package_write_deb[noexec] = True
 
 inherit chrpath
 
