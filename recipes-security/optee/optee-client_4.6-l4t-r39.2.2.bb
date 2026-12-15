@@ -36,7 +36,7 @@ do_compile() {
     sed -e's,@sbindir@,${sbindir},g' \
         -e's,@sysconfdir@,${sysconfdir},g' \
         -e's,@stripped_path@,${base_sbindir}:${base_bindir}:${sbindir}:${bindir},g' \
-        -e's,@OPTEE_ENABLE_FTPM@,${OPTEE_ENABLE_FTPM},g' \
+        -e's,@OPTEE_ENABLE_FTPM@,${@'1' if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else '0'},g' \
         ${UNPACKDIR}/tee-supplicant.sh.in >${B}/tee-supplicant.sh
 }
 
@@ -46,12 +46,12 @@ do_install() {
     install -m 0644 ${B}/tee-supplicant.service ${D}${systemd_system_unitdir}/
     install -m 0755 ${B}/tee-supplicant.sh ${D}${sysconfdir}/init.d/tee-supplicant
 
-    if [ "${OPTEE_ENABLE_FTPM}" = "1" ]; then
+    if ${@'true' if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else 'false'}; then
         install -m 0644 ${UNPACKDIR}/tee-ftpm-modprobe.service ${D}${systemd_system_unitdir}/
     fi
 }
 
-SYSTEMD_SERVICE:${PN} = "tee-supplicant.service ${@'tee-ftpm-modprobe.service' if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''}"
+SYSTEMD_SERVICE:${PN} = "tee-supplicant.service ${@'tee-ftpm-modprobe.service' if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else ''}"
 INITSCRIPT_PACKAGES = "${PN}"
 INITSCRIPT_NAME:${PN} = "tee-supplicant"
 INITSCRIPT_PARAMS:${PN} = "start 10 1 2 3 4 5 . stop 90 0 6 ."

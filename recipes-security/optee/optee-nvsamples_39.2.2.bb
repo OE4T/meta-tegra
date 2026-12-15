@@ -19,7 +19,7 @@ S = "${UNPACKDIR}/samples"
 B = "${WORKDIR}/build"
 
 # Build the samples consumed by do_install instead of discovering new apps.
-OPTEE_NV_SAMPLE_APPS = "cpubl-payload-dec hwkey-agent luks-srv pkcs11-sample ${@'ftpm-helper' if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''}"
+OPTEE_NV_SAMPLE_APPS = "cpubl-payload-dec hwkey-agent luks-srv pkcs11-sample ${@'ftpm-helper' if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else ''}"
 EXTRA_OEMAKE += "CROSS_COMPILE=${HOST_PREFIX} SAMPLE_APPS_LIST='${OPTEE_NV_SAMPLE_APPS}'"
 
 do_compile() {
@@ -36,7 +36,7 @@ do_install() {
     install -D -m 0755 ${B}/early_ta/cpubl-payload-dec/0e35e2c9-b329-4ad9-a2f5-8ca9bbbd7713.stripped.elf -t ${D}${includedir}/optee/early_ta/cpubl-payload-dec
     oe_runmake -C ${S}/luks-srv/host install DESTDIR="${D}"
 
-    if [ "${OPTEE_ENABLE_FTPM}" = "1" ]; then
+    if ${@'true' if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else 'false'}; then
         install -D -m 0755 ${B}/early_ta/ftpm-helper/a6a3a74a-77cb-433a-990c-1dfb8a3fbc4c.stripped.elf -t ${D}${includedir}/optee/early_ta/ftpm-helper
         oe_runmake -C ${S}/ftpm-helper/host install DESTDIR="${D}"
     fi
@@ -44,7 +44,7 @@ do_install() {
     oe_runmake -C ${S}/pkcs11-sample/host install DESTDIR="${D}"
 }
 
-PACKAGES =+ "${PN}-luks-srv ${PN}-hwkey-agent ${@d.getVar('PN') + '-ftpm-helper' if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''} ${PN}-pkcs11-sample"
+PACKAGES =+ "${PN}-luks-srv ${PN}-hwkey-agent ${@d.getVar('PN') + '-ftpm-helper' if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else ''} ${PN}-pkcs11-sample"
 FILES:${PN}-hwkey-agent = "${nonarch_base_libdir}/optee_armtz/82154947-c1bc-4bdf-b89d-04f93c0ea97c.ta ${sbindir}/nvhwkey-app"
 FILES:${PN}-luks-srv = "${sbindir}/nvluks-srv-app"
 FILES:${PN}-ftpm-helper = "${sbindir}/nvftpm-helper-app"
@@ -58,8 +58,8 @@ RDEPENDS:${PN} = " \
         d.getVar('PN') + '-ftpm-helper' \
         + ' kernel-module-tpm-ftpm-tee' \
         + ' optee-ftpm' \
-    if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''} \
+    if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else ''} \
 "
-RRECOMMENDS:${PN} = " ${@ 'tegra-configs-udev' if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''}"
+RRECOMMENDS:${PN} = " ${@ 'tegra-configs-udev' if bb.utils.to_boolean(d.getVar('OPTEE_ENABLE_FTPM')) else ''}"
 INHIBIT_SYSROOT_STRIP = "1"
 INSANE_SKIP:${PN} = "already-stripped"
