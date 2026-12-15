@@ -20,13 +20,13 @@ NV_CCC_PREBUILT = "${S}/prebuilt/${OPTEE_NV_PLATFORM}/libcommon_crypto.a"
 S = "${UNPACKDIR}/optee_os"
 B = "${WORKDIR}/build"
 
-CFLAGS[unexport] = "1"
-LDFLAGS[unexport] = "1"
-CPPFLAGS[unexport] = "1"
-AS[unexport] = "1"
-LD[unexport] = "1"
+CFLAGS[unexport] = True
+LDFLAGS[unexport] = True
+CPPFLAGS[unexport] = True
+AS[unexport] = True
+LD[unexport] = True
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 EXTRA_OEMAKE += "\
     PLATFORM=${OPTEEMACHINE} \

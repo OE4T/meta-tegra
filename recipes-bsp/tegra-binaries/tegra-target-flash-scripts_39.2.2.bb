@@ -6,10 +6,10 @@ DEPENDS = "abootimg-native"
 
 B = "${WORKDIR}/build"
 
-do_fetch[noexec] = "1"
-do_unpack[noexec] = "1"
-do_patch[noexec] = "1"
-do_configure[noexec] = "1"
+do_fetch[noexec] = True
+do_unpack[noexec] = True
+do_patch[noexec] = True
+do_configure[noexec] = True
 
 do_compile() {
     abootimg -x ${S}/unified_flash/tools/flashtools/flashing_kernel/initramfs/t264/boot_flashing.img

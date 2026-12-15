@@ -31,10 +31,10 @@ PACKAGECONFIG[optee] = "SPD=opteed"
 
 TOOLCHAIN = "gcc"
 
-CFLAGS[unexport] = "1"
-LDFLAGS[unexport] = "1"
-AS[unexport] = "1"
-LD[unexport] = "1"
+CFLAGS[unexport] = True
+LDFLAGS[unexport] = True
+AS[unexport] = True
+LD[unexport] = True
 
 TARGET_SOC = "UNKNOWN"
 TARGET_SOC:tegra234 = "t234"
@@ -63,7 +63,7 @@ EXTRA_OEMAKE = 'BUILD_BASE=${B} CROSS_COMPILE="${TARGET_PREFIX}" PLAT=tegra ${TA
 	        DEBUG=${ATF_DEBUG} LOG_LEVEL=${ATF_LOG_LEVEL} V=1 TARGET_SOC=${TARGET_SOC} \
 	        ${BUILDTIMESTAMP} ${BUILD_STRING} ${PACKAGECONFIG_CONFARGS}'
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile() {
 	oe_runmake -C ${S} all
