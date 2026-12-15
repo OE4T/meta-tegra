@@ -1,11 +1,16 @@
 [Unit]
 Description=TEE Supplicant
+DefaultDependencies=no
+After=systemd-modules-load.service systemd-remount-fs.service
+Before=sysinit.target systemd-udev-trigger.service shutdown.target
+Conflicts=shutdown.target
 
 [Service]
 Type=notify
 User=root
 EnvironmentFile=-@sysconfdir@/default/tee-supplicant
 ExecStart=@sbindir@/tee-supplicant $OPTARGS
+@FTPM@ExecStop=-@base_sbindir@/modprobe -r tpm_ftpm_tee
 
 [Install]
-WantedBy=basic.target
+WantedBy=sysinit.target
