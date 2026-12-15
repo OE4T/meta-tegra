@@ -34,7 +34,7 @@ EXTRA_OEMAKE += "\
     CROSS_COMPILE_core=${HOST_PREFIX} \
     CROSS_COMPILE_ta_${OPTEE_ARCH}=${HOST_PREFIX} \
     ${@' NV_CCC_PREBUILT=${NV_CCC_PREBUILT}' if d.getVar('NV_CCC_PREBUILT') else ''} \
-    ${@d.getVar('FTPM_CFG') if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''} \
+    ${@d.getVar('FTPM_CFG') if d.getBool('OPTEE_ENABLE_FTPM') else ''} \
 "
 
 do_compile() {
