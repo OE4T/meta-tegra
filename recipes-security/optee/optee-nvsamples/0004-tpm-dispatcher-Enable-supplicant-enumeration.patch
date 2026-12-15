@@ -1,0 +1,41 @@
+From 8252d1a2ad0e51f4ece2626731aa98a878c14d22 Mon Sep 17 00:00:00 2001
+From: Marcos Chien <marcosc@nvidia.com>
+Date: Tue, 15 Dec 2026 09:29:22 +0800
+Subject: [PATCH] tpm-dispatcher: Enable supplicant enumeration
+
+Advertise the public dispatcher TA during supplicant-stage device
+enumeration, allowing Linux to bind through the TEE bus after
+secure-world supplicant state has been established.
+
+Upstream-Status: Backport [NVIDIA]
+Tested-by: Marcos Chien <marcosc@nvidia.com>
+Reviewed-by: Joseph Lo <josephl@nvidia.com>
+Signed-off-by: Ilies CHERGUI <ichergui@nvidia.com>
+---
+Adapted to the L4T 39.2.2 tpm-dispatcher sources:
+- user_ta_header_defines.h: the 39.2.2 header carries the BSD-3-Clause
+  licence block, so the hunk sits at line 35 instead of 10, and its
+  TA_FLAGS continuation lines are indented with five tabs. The added
+  TA_FLAG_DEVICE_ENUM_SUPP line follows that indentation; the change
+  is otherwise identical to upstream.
+
+ tpm-dispatcher/ta/user_ta_header_defines.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tpm-dispatcher/ta/user_ta_header_defines.h b/tpm-dispatcher/ta/user_ta_header_defines.h
+index 47f26c8..bb95ce2 100644
+--- a/tpm-dispatcher/ta/user_ta_header_defines.h
++++ b/tpm-dispatcher/ta/user_ta_header_defines.h
+@@ -35,7 +35,8 @@
+ 
+ #define TA_UUID		TPM_DISPATCHER_TA_UUID
+ #define TA_FLAGS	(TA_FLAG_SINGLE_INSTANCE | \
+-					TA_FLAG_INSTANCE_KEEP_ALIVE)
++					TA_FLAG_INSTANCE_KEEP_ALIVE | \
++					TA_FLAG_DEVICE_ENUM_SUPP)
+ #define TA_STACK_SIZE	(4 * 1024)
+ #define TA_DATA_SIZE	(4 * 1024)
+ 
+-- 
+2.43.0
+
