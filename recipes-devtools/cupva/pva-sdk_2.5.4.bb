@@ -40,7 +40,7 @@ do_install() {
 
 INHIBIT_PACKAGE_STRIP = "1"
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 
 FILES:${PN} += " \
     /opt/nvidia/pva-sdk-${BASEVER}/lib/aarch64-linux-gnu \
