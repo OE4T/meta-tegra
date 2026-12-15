@@ -12,6 +12,7 @@ SRC_URI += " \
     file://0001-Update-makefiles-for-OE-builds.patch \
     file://0002-tpm-dispatcher-Update-makefiles-for-OE-builds.patch \
     file://0003-tpm-dispatcher-Reopen-fTPM-during-Linux-handoff.patch \
+    file://0004-tpm-dispatcher-Enable-supplicant-enumeration.patch \
 "
 
 DEPENDS += "optee-os-tadevkit optee-client"

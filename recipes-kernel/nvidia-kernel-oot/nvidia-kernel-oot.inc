@@ -18,6 +18,8 @@ COMMON_PATCHES = "\
     file://0003-Fix-unifiedgpudisp-modules-builds.patch;patchdir=unifiedgpudisp \
     file://0004-Fix-unifiedgpudisp-conftest-gcc-14-compatibility-iss.patch;patchdir=unifiedgpudisp \
     file://0005-nvdisplay-nvidia-drm-trigger-connector-detect-on-hot.patch;patchdir=nvdisplay \
+    file://0006-t264-Remove-the-Linux-fTPM-device-tree-node.patch;patchdir=hardware/nvidia/t264/nv-public \
+    file://0007-t23x-Discover-fTPM-through-TEE-enumeration.patch;patchdir=hardware/nvidia/t23x/nv-public \
 "
 
 EXTRA_PATCHES ??= ""
