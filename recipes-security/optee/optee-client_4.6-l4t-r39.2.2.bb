@@ -31,7 +31,9 @@ EXTRA_OEMAKE += "CFG_TEE_FS_PARENT_PATH=${OPTEE_FS_PARENT_PATH} PKG_CONFIG=pkg-c
 do_compile() {
     oe_runmake -C ${S} build
     sed -e's,@sbindir@,${sbindir},g' \
+        -e's,@base_sbindir@,${base_sbindir},g' \
         -e's,@sysconfdir@,${sysconfdir},g' \
+        -e'${@'s,^@FTPM@,,' if d.getBool('OPTEE_ENABLE_FTPM') else '/^@FTPM@/d'}' \
         ${UNPACKDIR}/tee-supplicant.service.in >${B}/tee-supplicant.service
     sed -e's,@sbindir@,${sbindir},g' \
         -e's,@sysconfdir@,${sysconfdir},g' \
