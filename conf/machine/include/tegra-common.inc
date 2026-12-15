@@ -12,7 +12,7 @@ L4T_EXTLINUX_BASEDIR ?= "/boot"
 UBOOT_EXTLINUX_FDT ?= "${@os.path.basename(d.getVar('KERNEL_DEVICETREE').split()[0])}"
 UBOOT_EXTLINUX_KERNEL_IMAGE ?= "${L4T_EXTLINUX_BASEDIR}/${KERNEL_IMAGETYPE}"
 UBOOT_EXTLINUX_KERNEL_ARGS ?= "${KERNEL_ARGS}"
-UBOOT_EXTLINUX_INITRD ?= "${@d.getVar('L4T_EXTLINUX_BASEDIR') + '/initrd' if d.getVar('INITRAMFS_IMAGE') != '' and d.getVar('INITRAMFS_IMAGE_BUNDLE') != '1' else ''}"
+UBOOT_EXTLINUX_INITRD ?= "${@d.getVar('L4T_EXTLINUX_BASEDIR') + '/initrd' if d.getVar('INITRAMFS_IMAGE') != '' and not d.getBool('INITRAMFS_IMAGE_BUNDLE') else ''}"
 
 NVIDIA_BOARD ?= "generic"
 
@@ -71,10 +71,10 @@ IMAGE_CLASSES += "image_types_tegra"
 IMAGE_FSTYPES += "tegraflash-tar.zst"
 
 INITRAMFS_IMAGE ?= "tegra-minimal-initramfs"
-INITRAMFS_IMAGE_BUNDLE ?= "0"
-TEGRA_INITRAMFS_FSTYPES ?= "${@'' if d.getVar('INITRAMFS_IMAGE_BUNDLE') == '1' else ' cpio.gz.cboot'}"
+INITRAMFS_IMAGE_BUNDLE ?= False
+TEGRA_INITRAMFS_FSTYPES ?= "${@'' if d.getBool('INITRAMFS_IMAGE_BUNDLE') else ' cpio.gz.cboot'}"
 INITRAMFS_FSTYPES:append = "${TEGRA_INITRAMFS_FSTYPES}"
-TEGRA_INITRD_FLASH_INITRAMFS_FSTYPES ?= "${@'' if d.getVar('INITRAMFS_IMAGE_BUNDLE') == '1' else ' cpio.gz.cboot'}"
+TEGRA_INITRD_FLASH_INITRAMFS_FSTYPES ?= "${@'' if d.getBool('INITRAMFS_IMAGE_BUNDLE') else ' cpio.gz.cboot'}"
 TEGRAFLASH_INITRD_FLASH_IMAGE ?= "tegra-initrd-flash-initramfs"
 
 TEGRAFLASH_NO_INTERNAL_STORAGE ?= "0"

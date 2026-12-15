@@ -21,7 +21,7 @@ EXTERNAL_KERNEL_DEVICETREE ?= "${@'${RECIPE_SYSROOT}/boot/devicetree' if d.getVa
 def compute_dependencies(d):
     deps = "virtual/kernel:do_deploy"
     initramfs_image = d.getVar('INITRAMFS_IMAGE') or ''
-    if initramfs_image != '' and (d.getVar('INITRAMFS_IMAGE_BUNDLE') or '') != '1':
+    if initramfs_image != '' and not d.getBool('INITRAMFS_IMAGE_BUNDLE'):
         deps += " %s:do_image_complete" % initramfs_image
     return deps
 
@@ -34,7 +34,7 @@ do_configure() {
 
 do_compile() {
     if [ -n "${INITRAMFS_IMAGE}" ]; then
-        if [ "${INITRAMFS_IMAGE_BUNDLE}" = "1" ]; then
+        if [ "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" = "True" ]; then
 	    cp -L ${DEPLOY_DIR_IMAGE}/${KERNEL_IMAGETYPE}-${INITRAMFS_LINK_NAME}.bin ${B}/${KERNEL_IMAGETYPE}
 	else
 	    cp -L ${DEPLOY_DIR_IMAGE}/${KERNEL_IMAGETYPE}-${MACHINE}.bin ${B}/${KERNEL_IMAGETYPE}
@@ -96,7 +96,7 @@ do_sign_files() {
     if [ -n "${L4T_UBOOT_EXTLINUX_EXTRA_FDTS}" ]; then
         files_to_sign="$files_to_sign ${L4T_UBOOT_EXTLINUX_EXTRA_FDTS}"
     fi
-    if [ -n "${INITRAMFS_IMAGE}" -a "${INITRAMFS_IMAGE_BUNDLE}" != "1" ]; then
+    if [ -n "${INITRAMFS_IMAGE}" -a "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" != "True" ]; then
         files_to_sign="$files_to_sign initrd"
     fi
     sign_extlinux_files $files_to_sign
@@ -130,7 +130,7 @@ do_install() {
     for dtbo in ${B}/*.dtbo; do
         [ -f "$dtbo" ] && install -m 0644 "$dtbo" ${D}${L4T_EXTLINUX_BASEDIR}/
     done
-    if [ -n "${INITRAMFS_IMAGE}" -a "${INITRAMFS_IMAGE_BUNDLE}" != "1" ]; then
+    if [ -n "${INITRAMFS_IMAGE}" -a "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" != "True" ]; then
         install -m 0644 ${B}/initrd* ${D}${L4T_EXTLINUX_BASEDIR}/
     fi
     install -m 0644 ${B}/extlinux.conf* ${D}${L4T_EXTLINUX_BASEDIR}/extlinux/

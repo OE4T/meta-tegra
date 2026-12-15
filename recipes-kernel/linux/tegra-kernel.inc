@@ -53,7 +53,7 @@ sign_bootimg() {
 }
 
 bootimg_from_bundled_initramfs() {
-    if [ ! -z "${INITRAMFS_IMAGE}" -a "${INITRAMFS_IMAGE_BUNDLE}" = "1" ]; then
+    if [ ! -z "${INITRAMFS_IMAGE}" -a "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" = "True" ]; then
         rm -f ${WORKDIR}/initrd
         touch ${WORKDIR}/initrd
         for imageType in ${KERNEL_IMAGETYPES} ; do
