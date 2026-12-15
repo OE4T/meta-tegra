@@ -53,3 +53,5 @@ python __anonymous() {
         d.appendVarFlag("do_compile", "file-checksums", f" {key}:True")
         d.appendVar("EXTRA_OEMAKE", f" TA_SIGN_KEY={key}")
 }
+
+PACKAGE_ARCH = "${SOC_FAMILY_PKGARCH}"
