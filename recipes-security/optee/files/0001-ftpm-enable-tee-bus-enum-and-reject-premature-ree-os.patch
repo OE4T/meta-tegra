@@ -8,12 +8,12 @@ session while normal world is still in TEE_REE_STATE_REE_OS (before
 tee-supplicant is ready), preventing /dev/tpm0 from silently binding to an
 unmanufactured RAM-only early-boot instance.
 
-Upstream-Status: Pending
+Upstream-Status: Submitted [https://forums.developer.nvidia.com/t/392153]
 Signed-off-by: Sam Wang <pt.skyin@gmail.com>
 ---
  fTPM.c                            | 14 ++++++++++++--
- include/user_ta_header_defines.h  |  3 ++-
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ include/user_ta_header_defines.h  |  9 ++++++++-
+ 2 files changed, 20 insertions(+), 3 deletions(-)
 
 diff --git a/fTPM.c b/fTPM.c
 index 1111111..2222222 100644
@@ -53,13 +53,21 @@ diff --git a/include/user_ta_header_defines.h b/include/user_ta_header_defines.h
 index 1111111..2222222 100644
 --- a/include/user_ta_header_defines.h
 +++ b/include/user_ta_header_defines.h
-@@ -54,7 +54,8 @@
+@@ -62,9 +62,16 @@
+ #define TA_UUID		TA_FTPM_UUID
+ #endif
  
++#ifdef CFG_FTPM_USE_INTERNAL_UUID
++#define TA_FTPM_ENUM_FLAG       0
++#else
++#define TA_FTPM_ENUM_FLAG       TA_FLAG_DEVICE_ENUM_SUPP
++#endif
++
  #define TA_FLAGS                (TA_FLAG_SINGLE_INSTANCE | \
  				 TA_FLAG_INSTANCE_KEEP_ALIVE | \
 -				 TA_FLAG_INSTANCE_KEEP_CRASHED)
 +				 TA_FLAG_INSTANCE_KEEP_CRASHED | \
-+				 TA_FLAG_DEVICE_ENUM_SUPP)
++				 TA_FTPM_ENUM_FLAG)
  #define TA_STACK_SIZE           (64 * 1024)
  #define TA_DATA_SIZE            (32 * 1024)
  
