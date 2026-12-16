@@ -2,7 +2,7 @@ require tegra-binaries-${PV}.inc
 require tegra-shared-binaries.inc
 
 COMPATIBLE_MACHINE = "(tegra)"
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 TEGRA_SOCNAME_SHORT = "${@d.getVar('SOC_FAMILY')[0:1] + d.getVar('SOC_FAMILY')[-3:]}"
 

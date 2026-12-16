@@ -57,8 +57,8 @@ do_install() {
     rm -f ${D}/opt/nvidia/vpi4/lib/aarch64-linux-gnu/priv/vpi4_pva_auth_allowlist
 }
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True
 
 PACKAGES = "${PN} ${PN}-dev"

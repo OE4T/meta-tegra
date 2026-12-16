@@ -83,6 +83,6 @@ PACKAGES =+ "${PN}-x11 ${PN}-wayland ${PN}-egldevice"
 FILES:${PN}-x11 = "${bindir}/${BPN}/x11"
 FILES:${PN}-wayland = "${bindir}/${BPN}/wayland"
 FILES:${PN}-egldevice = "${bindir}/${BPN}/egldevice"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RDEPENDS:${PN}-egldevice = "libdrm"
 RDEPENDS:${PN} = "${PN}-egldevice ${@' '.join(['${PN}-%s' % p for p in d.getVar('PACKAGECONFIG').split()])}"

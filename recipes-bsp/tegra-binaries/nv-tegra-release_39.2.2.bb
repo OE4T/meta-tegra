@@ -7,7 +7,7 @@ require tegra-debian-libraries-common.inc
 
 MAINSUM = "d10d5e95a4970e7667c08fd987e4d37ac6efa1268b6ee07ecf769a537bfa43c3"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 B = "${WORKDIR}/build"
 

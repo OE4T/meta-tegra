@@ -11,7 +11,7 @@ require recipes-bsp/tegra-sources/tegra-sources-39.2.2.inc
 
 SRC_URI += "file://0001-workaround-to-fix-ld.bfd-warning-binutils-version-2..patch"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 DEPENDS:append = " virtual/cross-cc"
 
 S = "${UNPACKDIR}/arm-trusted-firmware.${TARGET_SOC}"
@@ -75,6 +75,6 @@ do_install() {
 	install -m 0644 ${B}/tegra/${TARGET_SOC}/release/bl31.bin ${D}${datadir}/trusted-os/
 }
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 FILES:${PN}-dev = "${datadir}/trusted-os"
 PACKAGE_ARCH = "${SOC_FAMILY_PKGARCH}"

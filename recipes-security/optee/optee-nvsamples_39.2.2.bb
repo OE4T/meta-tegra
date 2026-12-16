@@ -49,7 +49,7 @@ FILES:${PN}-hwkey-agent = "${nonarch_base_libdir}/optee_armtz/82154947-c1bc-4bdf
 FILES:${PN}-luks-srv = "${sbindir}/nvluks-srv-app"
 FILES:${PN}-ftpm-helper = "${sbindir}/nvftpm-helper-app"
 FILES:${PN}-pkcs11-sample = "${sbindir}/nvpkcs11-sample-app"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RDEPENDS:${PN} = " \
     ${PN}-luks-srv \
     ${PN}-hwkey-agent \

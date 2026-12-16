@@ -7,7 +7,7 @@ SRC_URI = "\
     file://nvpmodel.service \
 "
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 COMPATIBLE_MACHINE = "(tegra)"
 
 S = "${UNPACKDIR}"

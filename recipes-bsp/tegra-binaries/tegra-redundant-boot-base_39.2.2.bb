@@ -17,4 +17,4 @@ RDEPENDS:${PN} = "setup-nv-boot-control-service util-linux-lsblk"
 INSANE_SKIP:${PN} = "ldflags"
 RDEPENDS:tegra-redundant-boot-update-engine = "${PN} util-linux-lsblk"
 INSANE_SKIP:tegra-redundant-boot-update-engine = "ldflags"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

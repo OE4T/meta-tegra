@@ -9,6 +9,6 @@ SRCREV = "cf9f10589775c1b4d90f1df6f417f8cf1bed7ec6"
 
 inherit meson
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 FILES:${PN}-dev = "${includedir} ${datadir}/pkgconfig"
 

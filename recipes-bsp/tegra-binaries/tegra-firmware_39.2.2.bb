@@ -49,14 +49,14 @@ FILES:${PN}-tegra264 = " \
 "
 
 FILES:${PN}-xusb = ""
-ALLOW_EMPTY:${PN}-xusb = "1"
+ALLOW_EMPTY:${PN}-xusb = True
 FILES:${PN}-vic = " \
     ${nonarch_base_libdir}/firmware/nvhost_vic042.fw \
     ${nonarch_base_libdir}/firmware/nvhost_vic051.fw \
     ${nonarch_base_libdir}/firmware/nvhost_vic051.fw.desc \
 "
 FILES:${PN} = ""
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 XUSBDEPS = ""
 RDEPENDS:${PN}-xusb = "${XUSBDEPS}"
 FWDEPS = ""
@@ -67,8 +67,8 @@ RPROVIDES:${PN}:tegra = "linux-firmware-nvidia-tegra"
 RREPLACES:${PN}:tegra = "linux-firmware-nvidia-tegra"
 RCONFLICTS:${PN}:tegra = "linux-firmware-nvidia-tegra"
 
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 INHIBIT_SYSROOT_STRIP = True
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 PACKAGE_ARCH = "${SOC_FAMILY_PKGARCH}"
 INSANE_SKIP:${PN}-tegra264 = "arch"

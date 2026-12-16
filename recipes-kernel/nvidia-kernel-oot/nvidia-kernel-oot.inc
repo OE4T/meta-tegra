@@ -96,18 +96,18 @@ FILES:${PN}-dev = "\
     ${includedir}/kernel-module-${BPN} \
     /usr/src/device-tree \
 "
-ALLOW_EMPTY:${PN}-display = "1"
-ALLOW_EMPTY:${PN}-cameras = "1"
-ALLOW_EMPTY:${PN}-bluetooth = "1"
-ALLOW_EMPTY:${PN}-wifi = "1"
-ALLOW_EMPTY:${PN}-canbus = "1"
-ALLOW_EMPTY:${PN}-virtualization = "1"
-ALLOW_EMPTY:${PN}-alsa = "1"
-ALLOW_EMPTY:${PN}-test = "1"
-ALLOW_EMPTY:${PN}-base = "1"
-ALLOW_EMPTY:${PN}-extra = "1"
-ALLOW_EMPTY:${PN}-compute = "1"
-ALLOW_EMPTY:${PN}-compute-nvgpu = "1"
+ALLOW_EMPTY:${PN}-display = True
+ALLOW_EMPTY:${PN}-cameras = True
+ALLOW_EMPTY:${PN}-bluetooth = True
+ALLOW_EMPTY:${PN}-wifi = True
+ALLOW_EMPTY:${PN}-canbus = True
+ALLOW_EMPTY:${PN}-virtualization = True
+ALLOW_EMPTY:${PN}-alsa = True
+ALLOW_EMPTY:${PN}-test = True
+ALLOW_EMPTY:${PN}-base = True
+ALLOW_EMPTY:${PN}-extra = True
+ALLOW_EMPTY:${PN}-compute = True
+ALLOW_EMPTY:${PN}-compute-nvgpu = True
 
 RDEPENDS:${PN}-display = "${TEGRA_OOT_DISPLAY_DRIVERS}"
 RDEPENDS:${PN}-cameras = "${TEGRA_OOT_CAMERA_DRIVERS}"

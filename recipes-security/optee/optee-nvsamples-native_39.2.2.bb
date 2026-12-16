@@ -13,7 +13,7 @@ COMPATIBLE_MACHINE = ""
 
 inherit_defer native
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 do_configure[noexec] = True
 do_compile[noexec] = True

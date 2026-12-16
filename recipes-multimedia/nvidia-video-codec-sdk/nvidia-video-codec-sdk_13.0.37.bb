@@ -55,7 +55,7 @@ do_install() {
 }
 
 PACKAGES =+ "${PN}-samples"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 FILES:${PN}-samples = "${bindir}/${BPN}-samples"
 # nvlink records its command line, including sysroot paths, in the device code
 INSANE_SKIP:${PN}-samples += "buildpaths"

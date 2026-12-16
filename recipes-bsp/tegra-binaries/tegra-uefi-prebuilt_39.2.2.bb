@@ -3,7 +3,7 @@ require recipes-bsp/tegra-binaries/tegra-shared-binaries.inc
 require conf/image-uefi.conf
 
 COMPATIBLE_MACHINE = "(tegra)"
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 PROVIDES = "virtual/bootloader"
 

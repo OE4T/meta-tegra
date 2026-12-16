@@ -25,7 +25,7 @@ do_install:append() {
     rm -f ${D}${libdir}/*${SOLIBSDEV}
 }
 
-ALLOW_EMPTY:${PN}-dev = "1"
+ALLOW_EMPTY:${PN}-dev = True
 RPROVIDES:${PN} += "libusbgx-tegra"
 RRECOMMENDS:${PN} = "kernel-module-tegra-xudc"
 RCONFLICTS:${PN} = "libusbgx libusbgx-examples"
