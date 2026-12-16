@@ -19,7 +19,7 @@ COMPATIBLE_MACHINE:class-target = "tegra"
 PACKAGE_ARCH:class-target = "${TEGRA_PKGARCH}"
 
 PACKAGES = "${PN} ${PN}-dev"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RDEPENDS:${PN} = "cuda-command-line-tools cuda-compiler cuda-libraries-dev cuda-nvml-dev"
 INSANE_SKIP:${PN} = "dev-deps"
 BBCLASSEXTEND = "native nativesdk"

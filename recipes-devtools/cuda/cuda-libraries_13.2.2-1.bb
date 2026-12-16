@@ -31,7 +31,7 @@ COMPATIBLE_MACHINE:class-target = "tegra"
 PACKAGE_ARCH:class-target = "${TEGRA_PKGARCH}"
 
 PACKAGES = "${PN} ${PN}-dev"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RDEPENDS:${PN} = "${CUDA_COMPONENTS}"
 RDEPENDS:${PN}-dev = "${@' '.join(['%s-dev' % pkg for pkg in d.getVar('CUDA_COMPONENTS').split()])} cuda-nvml-dev cuda-nvcc-headers cuda-cccl cuda-crt"
 BBCLASSEXTEND = "native nativesdk"

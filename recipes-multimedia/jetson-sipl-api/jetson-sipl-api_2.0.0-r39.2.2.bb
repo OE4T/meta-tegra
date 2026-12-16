@@ -73,7 +73,7 @@ RDEPENDS:${PN}-driver-snsa0vb1940 = "tegra-libraries-camera-sipl-snsa0vb1940"
 RDEPENDS:${PN}-driver-max96712 = "${PN}-driver-tegra-deser-power ${PN}-driver-max20087"
 RDEPENDS:${PN}-driver-max96724 = "${PN}-driver-tegra-deser-power ${PN}-driver-max20087"
 
-ALLOW_EMPTY:${PN}-drivers = "1"
+ALLOW_EMPTY:${PN}-drivers = True
 RDEPENDS:${PN}-drivers = "\
     ${PN}-driver-ar0234hawk \
     ${PN}-driver-eagle \

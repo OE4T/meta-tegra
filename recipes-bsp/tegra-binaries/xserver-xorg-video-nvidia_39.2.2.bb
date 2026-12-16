@@ -25,6 +25,6 @@ RPROVIDES:${PN} += "xserver-xorg-extension-glx"
 RCONFLICTS:${PN} = "xserver-xorg-extension-glx"
 
 INSANE_SKIP:${PN} = "dev-so textrel ldflags xorg-driver-abi"
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 INHIBIT_SYSROOT_STRIP = True
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = True

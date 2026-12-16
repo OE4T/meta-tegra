@@ -50,8 +50,8 @@ inherit core-image
 
 IMAGE_FSTYPES = "${TEGRA_INITRD_FLASH_INITRAMFS_FSTYPES}"
 
-SSTATE_SKIP_CREATION:task-image-complete = "0"
-SSTATE_SKIP_CREATION:task-image-qa = "0"
+SSTATE_SKIP_CREATION:task-image-complete = False
+SSTATE_SKIP_CREATION:task-image-qa = False
 do_image_complete[vardepsexclude] += "rm_work_rootfs"
 IMAGE_POSTPROCESS_COMMAND = ""
 inherit nopackages

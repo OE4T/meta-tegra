@@ -22,7 +22,7 @@ B = "${WORKDIR}/build"
 COMPATIBLE_HOST = "(x86_64.*)"
 COMPATIBLE_HOST:class-native = ""
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 DEPENDS = "tegra-helper-scripts python3-pyyaml"
 
 do_compile[noexec] = True
@@ -67,8 +67,8 @@ do_install() {
 
 RDEPENDS:${PN} = "tegra-helper-scripts python3-pyyaml bash"
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True
 # Some of the prebuilt tools are for 32-bit x86 instead of x86-64
 INSANE_SKIP:${PN} = "arch"

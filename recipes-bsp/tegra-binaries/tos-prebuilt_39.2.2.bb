@@ -2,7 +2,7 @@ require recipes-bsp/tegra-binaries/tegra-binaries-${PV}.inc
 require recipes-bsp/tegra-binaries/tegra-shared-binaries.inc
 
 COMPATIBLE_MACHINE = "(tegra)"
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 TOSIMG_PREBUILT = "tos-trusty.img"
 TOSIMG_PREBUILT:tegra234 = "tos-optee_t234.img"

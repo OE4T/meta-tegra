@@ -42,7 +42,7 @@ do_compile() {
 }
 do_compile[cleandirs] = "${B}"
 
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 INHIBIT_SYSROOT_STRIP = True
 
 CVE_PRODUCT = "linaro:op-tee trustedfirmware:op-tee"

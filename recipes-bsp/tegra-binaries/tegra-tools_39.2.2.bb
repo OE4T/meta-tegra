@@ -15,7 +15,7 @@ do_install() {
 }
 
 PACKAGES = "${PN}-tegrastats ${PN}-jetson-clocks ${PN}-fuse-read ${PN}-dram-info ${PN}"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RDEPENDS:${PN} = "${PN}-tegrastats ${PN}-jetson-clocks ${PN}-fuse-read ${PN}-dram-info"
 FILES:${PN}-tegrastats = "${bindir}/tegrastats"
 INSANE_SKIP:${PN}-tegrastats = "ldflags"

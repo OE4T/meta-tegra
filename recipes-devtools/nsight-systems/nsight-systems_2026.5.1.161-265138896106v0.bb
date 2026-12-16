@@ -31,10 +31,10 @@ do_install() {
     cp -R --preserve=mode,timestamps,links --no-dereference ${B}/opt/nvidia/nsight-systems/${BASE_VERSION}/bin/ ${D}/opt/nvidia/nsight-systems/${BASE_VERSION}/
 }
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True
-EXCLUDE_FROM_SHLIBS = "1"
+EXCLUDE_FROM_SHLIBS = True
 
 PACKAGES =+ "${PN}-collectx"
 PACKAGES += "${PN}-qdstrmimporter"

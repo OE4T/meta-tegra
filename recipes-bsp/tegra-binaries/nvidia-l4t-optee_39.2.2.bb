@@ -79,7 +79,7 @@ RREPLACES:${PN}-nvsamples-luks-srv = "optee-nvsamples-luks-srv"
 RPROVIDES:${PN}-nvsamples = "optee-nvsamples"
 RCONFLICTS:${PN}-nvsamples = "optee-nvsamples"
 RREPLACES:${PN}-nvsamples = "optee-nvsamples"
-ALLOW_EMPTY:${PN}-nvsamples = "1"
+ALLOW_EMPTY:${PN}-nvsamples = True
 RDEPENDS:${PN}-nvsamples = "${PN}-nvsamples-hwkey-agent ${PN}-nvsamples-luks-srv"
 
 SYSTEMD_SERVICE:${PN} = "nv-tee-supplicant.service"

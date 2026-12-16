@@ -7,7 +7,7 @@ SRC_URI = "\
     file://nvargus-daemon.service \
 "
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 COMPATIBLE_MACHINE = "(tegra)"
 
 S = "${UNPACKDIR}"

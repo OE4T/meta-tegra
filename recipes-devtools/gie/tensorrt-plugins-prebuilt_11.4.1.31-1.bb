@@ -68,8 +68,8 @@ RCONFLICTS:${PN} = "tensorrt-plugins"
 RPROVIDES:${PN}-dev = "tensorrt-plugins-dev"
 RCONFLICTS:${PN}-dev = "tensorrt-plugins-dev"
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True
 
 PACKAGE_ARCH = "${TEGRA_PKGARCH}"

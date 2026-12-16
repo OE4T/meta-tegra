@@ -48,7 +48,7 @@ do_install() {
     ln -sf libv4lconvert.so.0.0.999999 ${D}${PASSTHRU_ROOT}/usr/lib/aarch64-linux-gnu/libv4lconvert.so.0
 }
 
-EXCLUDE_FROM_SHLIBS = "1"
+EXCLUDE_FROM_SHLIBS = True
 SKIP_FILEDEPS = "1"
 FILES:${PN} = "${PASSTHRU_ROOT}"
 INSANE_SKIP:${PN} = "textrel"

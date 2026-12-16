@@ -4,7 +4,7 @@ for Armv7-A and Armv8-A, including a Secure Monitor executing at Exception Level
 
 require arm-trusted-firmware-2.8.16-l4t-r39.2.2.inc
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 DEPENDS:append = " virtual/cross-cc dtc-native l4t-atf-tools-native"
 
 COMPATIBLE_MACHINE = "(tegra264)"
@@ -60,6 +60,6 @@ do_install() {
 	install -m 0644 ${B}/tegra/${TARGET_SOC}/release/bl31.fip ${D}${datadir}/trusted-os/
 }
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 FILES:${PN}-dev = "${datadir}/trusted-os"
 PACKAGE_ARCH = "${SOC_FAMILY_PKGARCH}"

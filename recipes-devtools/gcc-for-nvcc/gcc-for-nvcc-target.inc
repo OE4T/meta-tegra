@@ -78,7 +78,7 @@ FILES:${PN}-symlinks = "\
 FILES:${PN}-plugins = "\
     ${gcclibdir}/${TARGET_SYS}/${BINV}/plugin \
 "
-ALLOW_EMPTY:${PN}-plugins = "1"
+ALLOW_EMPTY:${PN}-plugins = True
 
 FILES:g77 = "\
     ${bindir}/${TARGET_PREFIX}g77 \

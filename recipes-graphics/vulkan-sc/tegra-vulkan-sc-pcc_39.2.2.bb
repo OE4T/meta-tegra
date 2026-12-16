@@ -22,8 +22,8 @@ do_install() {
     install -m 0755 ${S}/usr/bin/pcc ${D}${bindir}/
 }
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 FILES:${PN} = "${bindir}/pcc"
 PACKAGE_ARCH = "${L4T_BSP_PKGARCH}"

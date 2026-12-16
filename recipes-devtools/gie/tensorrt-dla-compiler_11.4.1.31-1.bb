@@ -35,6 +35,6 @@ RDEPENDS:${PN} = "tegra-libraries-core"
 # The prebuilt compiler embeds its producer's /home/nvidia source paths.
 OEQA_BUILDPATHS_SKIP += "/home/nvidia"
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True

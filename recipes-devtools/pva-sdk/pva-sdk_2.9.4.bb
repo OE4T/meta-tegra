@@ -36,8 +36,8 @@ do_install() {
     install -m 0644 ${B}/etc/ld.so.conf.d/pva-sdk-${BASEVER}-l4t.conf ${D}${sysconfdir}/ld.so.conf.d
 }
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True
 
 FILES:${PN} += " \

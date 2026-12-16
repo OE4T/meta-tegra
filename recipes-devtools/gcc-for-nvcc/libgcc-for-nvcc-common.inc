@@ -2,7 +2,7 @@ BPN = "libgcc"
 
 require gcc-for-nvcc-configure-common.inc
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 do_configure () {
 	install -d ${D}${base_libdir} ${D}${libdir}

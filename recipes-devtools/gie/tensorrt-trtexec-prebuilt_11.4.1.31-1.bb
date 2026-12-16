@@ -50,8 +50,8 @@ RCONFLICTS:${PN} = "tensorrt-trtexec"
 RPROVIDES:${PN}-dev = "tensorrt-trtexec-dev"
 RCONFLICTS:${PN}-dev = "tensorrt-trtexec-dev"
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INHIBIT_SYSROOT_STRIP = True
 
 PACKAGE_ARCH = "${TEGRA_PKGARCH}"
