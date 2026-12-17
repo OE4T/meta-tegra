@@ -50,6 +50,6 @@ do_install() {
 
 FILES_SOLIBSDEV = ""
 FILES:${PN} = "${libdir}"
-DEBIAN_NOAUTONAME:${PN} = "1"
+DEBIAN_NOAUTONAME:${PN} = True
 
 RRECOMMENDS:${PN} = "gstreamer1.0-plugins-nvarguscamerasrc gstreamer1.0-plugins-nvv4l2camerasrc"
