@@ -1,0 +1,64 @@
+From 94eed718bf5f6609ab9fe833eaa4e75ca73ac3e8 Mon Sep 17 00:00:00 2001
+From: Kartik Rajput <kkartik@nvidia.com>
+Date: Tue, 21 Apr 2026 10:29:09 +0000
+Subject: [PATCH] t264: public: Use correct peripheral-id for uart's
+
+Update the UART peripheral ID's from 0x00051011 to 0x0006b011.
+
+Upstream-Status: Backport [NVIDIA]
+Signed-off-by: Kartik Rajput <kkartik@nvidia.com>
+Reviewed-by: Jon Hunter <jonathanh@nvidia.com>
+Signed-off-by: Ilies CHERGUI <ichergui@nvidia.com>
+---
+ tegra264.dtsi | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/tegra264.dtsi b/tegra264.dtsi
+index cfee879..8c8c33a 100644
+--- a/tegra264.dtsi
++++ b/tegra264.dtsi
+@@ -3636,7 +3636,7 @@
+ 			dma-names = "rx", "tx";
+ 			iommus = <&smmu1_mmu TEGRA264_GPCDMA_SID_UART4>;
+ 			dma-coherent;
+-			arm,primecell-periphid = <0x00051011>;
++			arm,primecell-periphid = <0x0006b011>;
+ 			resets = <&bpmp TEGRA264_RESET_UART4>;
+ 			reset-names = "serial";
+ 			status = "disabled";
+@@ -3656,7 +3656,7 @@
+ 			dma-names = "rx", "tx";
+ 			iommus = <&smmu1_mmu TEGRA264_GPCDMA_SID_UART5>;
+ 			dma-coherent;
+-			arm,primecell-periphid = <0x00051011>;
++			arm,primecell-periphid = <0x0006b011>;
+ 			resets = <&bpmp TEGRA264_RESET_UART5>;
+ 			reset-names = "serial";
+ 			status = "disabled";
+@@ -3671,7 +3671,7 @@
+ 			clock-names = "uartclk", "apb_pclk";
+ 			assigned-clocks = <&bpmp TEGRA264_CLK_UART8>;
+ 			assigned-clock-parents = <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+-			arm,primecell-periphid = <0x00051011>;
++			arm,primecell-periphid = <0x0006b011>;
+ 			resets = <&bpmp TEGRA264_RESET_UART8>;
+ 			reset-names = "serial";
+ 			status = "disabled";
+@@ -3691,7 +3691,7 @@
+ 			dma-names = "rx", "tx";
+ 			iommus = <&smmu1_mmu TEGRA264_GPCDMA_SID_UART9>;
+ 			dma-coherent;
+-			arm,primecell-periphid = <0x00051011>;
++			arm,primecell-periphid = <0x0006b011>;
+ 			resets = <&bpmp TEGRA264_RESET_UART9>;
+ 			reset-names = "serial";
+ 			status = "disabled";
+@@ -3711,7 +3711,7 @@
+ 			dma-names = "rx", "tx";
+ 			iommus = <&smmu1_mmu TEGRA264_GPCDMA_SID_UART10>;
+ 			dma-coherent;
+-			arm,primecell-periphid = <0x00051011>;
++			arm,primecell-periphid = <0x0006b011>;
+ 			resets = <&bpmp TEGRA264_RESET_UART10>;
+ 			reset-names = "serial";
+ 			status = "disabled";
