@@ -45,7 +45,7 @@ copy_in_flash_layout() {
         tegra264)
 	    local fsifw_sed="-e/FSIFW/d"
 	    if [ -n "${TEGRA_FLASHVAR_FSIFW}" ]; then
-	        fsifw_sed="-es,FSIFW,${TEGRA_FLASHVAR_FSIFW}"
+	        fsifw_sed="-es,FSIFW,${TEGRA_FLASHVAR_FSIFW},"
 	    fi
             sed -i -e"s,MB1FILE,mb1_t264_prod.bin," \
                 -e"s,CAMERAFW,camera-rtcpu-t264-rce.img," \
