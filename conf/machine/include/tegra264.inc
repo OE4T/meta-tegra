@@ -48,7 +48,6 @@ TEGRA_BOOT_FIRMWARE_FILES = "\
     mb1_t264_prod.bin \
     mb2_t264.bin \
     mb2rf_t264.bin \
-    bl31_t264.fip \
     psc_bl1_t264_prod.bin \
     hpse_bl1_t264_prod.bin \
     sb_bl1_t264_prod.bin \
