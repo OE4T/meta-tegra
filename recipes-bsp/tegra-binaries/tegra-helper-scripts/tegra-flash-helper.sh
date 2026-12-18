@@ -771,6 +771,9 @@ bpmp_fw $BPF_FILE; \
 bpmp_fw_dtb $BPFDTB_FILE; \
 rce_fw camera-rtcpu-t264-rce.img; \
 eks eks.img"
+    if [ -n "$FSIFW" ]; then
+        binsargs_params="$binsargs_params; fsi_fw $FSIFW"
+    fi
 
 elif [ "$CHIPID" = "0x23" ]; then
     binsargs_params="psc_fw pscfw_t234_prod.bin; \
