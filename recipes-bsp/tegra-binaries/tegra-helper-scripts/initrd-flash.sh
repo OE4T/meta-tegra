@@ -687,9 +687,9 @@ step_banner() {
     stepnumber=$(expr $stepnumber \+ 1)
 }
 
-echo "Starting at $(date -Is)" | tee "$logfile"
-echo "Machine:       ${MACHINE}" | tee "$logfile"
-echo "Rootfs device: ${BOOTDEV}" | tee "$logfile"
+echo "Starting at $(date -Is)" | tee -a "$logfile"
+echo "Machine:       ${MACHINE}" | tee -a "$logfile"
+echo "Rootfs device: ${BOOTDEV}" | tee -a "$logfile"
 if ! wait_for_rcm 2>&1 | tee -a "$logfile"; then
     echo "ERR: Device not found at $(date -Is)" | tee -a "$logfile"
     exit 1
