@@ -301,7 +301,9 @@ def update_sizes(infile, template, parttypes, outf):
 def remove_from_layout(infile, to_remove, outf):
     intree = ET.parse(infile)
     root = intree.getroot()
-    if not to_remove:
+    if to_remove:
+        to_remove = to_remove.split(',')
+    else:
         to_remove = kernels_and_dtbs
     for dev in root.findall('device'):
         for part in dev.findall('partition'):

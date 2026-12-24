@@ -39,7 +39,7 @@ python do_unpack() {
     try:
         fetcher = bb.fetch.Fetch(src_uri, d)
     except bb.fetch.BBFetchException as e:
-        raise bb.build.FuncFailed(e)
+        bb.fatal(str(e))
     other_src_uris = []
     for s in src_uri:
         urldata = fetcher.ud[s]
