@@ -115,14 +115,14 @@ python do_create_extlinux_config() {
         kernel_image = localdata.getVar('UBOOT_EXTLINUX_KERNEL_IMAGE')
 
         fdt = get_l4t_extlinux_compat_var('UBOOT_EXTLINUX_FDT', localdata)
-        overlays = localdata.getVar('UBOOT_EXTLINUX_FDTOVERLAYS')
+        overlays = (localdata.getVar('UBOOT_EXTLINUX_FDTOVERLAYS') or '').strip()
         if fdt:
             fdt = '\tFDT ' + localdata.getVar('L4T_EXTLINUX_BASEDIR') + '/dtb/' + fdt + '\n'
             if overlays:
-                overlay_paths = ",".join([ localdata.getVar('L4T_EXTLINUX_BASEDIR') + "/" + overlay for overlay in overlays.split(" ") ])
+                overlay_paths = ",".join([ localdata.getVar('L4T_EXTLINUX_BASEDIR') + "/" + overlay for overlay in overlays.split() ])
                 overlays = '\tOVERLAYS ' + overlay_paths + '\n'
         elif overlays:
-            bb.fatal('UBOOT_EXTLINUX_FDTOVERLAYS set to % when UBOOT_EXTLINUX_FDT is not set.  This is not a supported config' % overlays)
+            bb.fatal('UBOOT_EXTLINUX_FDTOVERLAYS set to %s when UBOOT_EXTLINUX_FDT is not set.  This is not a supported config' % overlays)
 
         cfg += 'LABEL %s\n\tMENU LABEL %s\n\tLINUX %s\n%s%s' % (label, menu_description, kernel_image, fdt, overlays)
 
