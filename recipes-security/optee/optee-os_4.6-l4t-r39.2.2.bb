@@ -23,6 +23,8 @@ EXTRA_OEMAKE += "\
                     ${@d.getVar('EARLY_TA_PATHS_FTPM', True) if d.getBool('OPTEE_ENABLE_FTPM') else ''}' \
 "
 
+EXTRA_OEMAKE:append:tegra234 = " CFG_CONCURRENT_SINGLE_INSTANCE_TA=y"
+
 do_install() {
     install -d ${D}${datadir}/trusted-os
     install -m 0644 ${B}/core/*.bin ${B}/core/tee.elf ${D}${datadir}/trusted-os/
